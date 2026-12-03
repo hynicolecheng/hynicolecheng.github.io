@@ -467,3 +467,44 @@ img.shot, img.split__img, video.split__img, video.split__video, video.ai-video, 
 .pg__tags dd { margin: 0; }
 .pg--combo .pg__tags { grid-template-columns: auto auto; justify-content: center; gap: 2px 10px; margin-top: 8px; }
 .case__tags { color: var(--ink); }
+
+/* stickers appear once script.js has found them a free spot */
+.pg__sticker { visibility: hidden; }
+
+/* ===== taped-in photo, used by the home note and the For Fun gallery ===== */
+.snap { position: relative; margin: 0; padding: 10px; background: var(--white); border-radius: var(--img-radius); box-shadow: 0 8px 20px rgba(23, 35, 74, .18); transform: rotate(var(--tilt, 0deg)); }
+.snap::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: rgba(249, 168, 196, .66); transform: rotate(-3deg); pointer-events: none; z-index: 1; }
+.snap img { display: block; width: 100%; height: auto; border-radius: var(--img-radius); }
+.about, .fun__board { background: #fffdf8 radial-gradient(rgba(58, 89, 169, .16) 1px, transparent 1.4px) 0 0 / 18px 18px; color: var(--ink); }
+
+.about { padding: var(--section-y) 0; }
+.about__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--row-gap); align-items: center; max-width: 900px; }
+.about__title { font: 400 var(--fs-h2)/1.15 var(--font-display); color: var(--blue); margin: 0 0 var(--head-gap); }
+.about p { margin: 0 0 var(--para-gap); font-size: var(--fs-lead); }
+.about .btn { margin-top: var(--label-gap); }
+.about__photo { width: min(100%, 380px); justify-self: center; }
+
+.fun__head { background: var(--blue); color: var(--white); padding: 140px 0 var(--section-y); text-align: center; }
+.fun__title { font: 400 var(--fs-display)/1.1 var(--font-display); margin: 0 0 var(--head-gap); }
+.fun__head p { margin: 0; font-size: var(--fs-lead); }
+.fun__board { padding: var(--section-y) 0; }
+.gallery { columns: 3 260px; column-gap: 32px; }
+.gallery .snap { display: inline-block; width: 100%; margin-bottom: 38px; break-inside: avoid; transition: transform .25s ease; }
+.gallery .snap:hover { transform: rotate(0deg) scale(1.02); }
+.gallery .snap--wide { column-span: all; display: block; max-width: 760px; margin-inline: auto; }
+.snap__btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+.lightbox { max-width: min(94vw, 1100px); padding: 12px; border: 0; border-radius: var(--img-radius); background: var(--white); color: var(--blue); text-align: center; }
+.lightbox::backdrop { background: rgba(23, 35, 74, .78); }
+.lightbox img { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; margin: 0 auto; }
+.lightbox form { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.lightbox__close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 1.125rem; line-height: 1; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .about__inner { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+  /* stacked: the title leads, the photo sits right under it */
+  .about__text { display: contents; }
+  .about__title { order: -2; margin: 0; }
+  .about__photo { order: -1; }
+  .about p { margin: 0; max-width: 52ch; }
+}

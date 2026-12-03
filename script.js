@@ -378,6 +378,45 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
 
   const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY;
 
+  // Once the in-page bar scrolls away, a torn sheet of paper hangs from the top of the screen with the same progress
+  const paper = document.createElement("nav");
+  paper.className = "paper";
+  paper.setAttribute("aria-label", "Design process progress, pinned");
+  paper.innerHTML = '<span class="paper__fibre" aria-hidden="true"></span><div class="paper__sheet"><div class="paper__space"></div><div class="paper__bar"></div></div>';
+  const sheet = paper.querySelector(".paper__sheet");
+  const fibre = paper.querySelector(".paper__fibre");
+  const pbar = paper.querySelector(".paper__bar");
+  pbar.style.setProperty("--n", n);
+  const copies = segs.map((seg) => {
+    const copy = seg.cloneNode(true);
+    copy.querySelector(".tl__sub")?.remove();
+    pbar.appendChild(copy);
+    return copy;
+  });
+  pbar.insertAdjacentHTML("beforeend", '<span class="timeline__line" aria-hidden="true"><i></i></span>');
+  document.body.appendChild(paper);
+
+  // ragged bottom edge: a fixed pseudo-random sequence, so the tear keeps its shape between visits and resizes
+  function tear(seed, depth) {
+    let x = 0, r = seed;
+    const rand = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    const width = Math.max(innerWidth, 320);
+    const points = [];
+    while (x < width) {
+      const bite = rand() < 0.08 ? depth * 1.5 : depth;            // now and then a deeper nick
+      points.push(`${x.toFixed(1)}px calc(100% - ${(rand() * bite).toFixed(1)}px)`);
+      x += 4 + rand() * 11;
+    }
+    points.push(`100% calc(100% - ${(depth / 2).toFixed(1)}px)`);
+    return `polygon(0 0, ${points.join(", ")}, 100% 0)`.replace("polygon(0 0, ", "polygon(0 0, 0 100%, ");
+  }
+  function rip() {
+    sheet.style.clipPath = tear(7919, 11);
+    fibre.style.clipPath = tear(104729, 9);
+  }
+  rip();
+  addEventListener("resize", rip);
+
   function update() {
     ticking = false;
     const starts = ids.map(top);
@@ -390,14 +429,16 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
       total = (active + local) / n;
     }
     bar.style.setProperty("--p", (total * 100).toFixed(2) + "%");
-    segs.forEach((el, i) => {
+    pbar.style.setProperty("--p", (total * 100).toFixed(2) + "%");
+    [...segs, ...copies].forEach((el, j) => {
+      const i = j % n;
       el.classList.toggle("is-active", i === active);
       el.classList.toggle("is-done", i < active || total === 1);
       if (i === active) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
     });
-    // compact once it is pinned to the top of the screen
-    const stickyTop = parseFloat(getComputedStyle(tl).top) || 0;
-    tl.classList.toggle("is-stuck", tl.getBoundingClientRect().top <= stickyTop + 1 && scrollY > 0);
+    // hang the paper once the in-page steps have scrolled away; put it away again at the footer
+    const main = document.querySelector("main").getBoundingClientRect();
+    paper.classList.toggle("is-shown", tl.getBoundingClientRect().bottom <= 80 && main.bottom > 200);
   }
 
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
@@ -602,6 +643,55 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
     </div>`;
   const ring = (n) => `<span class="spread__ring" style="top:calc(${[18, 50, 82][n]}% - 7px)"><svg viewBox="0 0 64 14"><defs><linearGradient id="rg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#cfd2da"/><stop offset=".6" stop-color="#8f939e"/><stop offset="1" stop-color="#e6e8ee"/></linearGradient></defs><rect x="1" y="1" width="62" height="12" rx="6" fill="url(#rg${n})"/></svg></span>`;
 
+  /* ---- scatter the stickers: a new random spot each visit, never on top of anything ---- */
+  const SEED = Math.floor(Math.random() * 1e9);
+  const random = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // layout position (offsets ignore the 3D page turns and tilts)
+  const at = (el) => { let x = 0, y = 0; for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+
+  function scatter(spread) {
+    spread.querySelectorAll(".pg").forEach((page, n) => {
+      const stickers = [...page.querySelectorAll(".pg__sticker")];
+      if (!stickers.length) return;
+      const rnd = random(SEED + n * 7919);
+      const o = at(page), W = page.clientWidth, H = page.clientHeight;
+      const taken = [...page.querySelectorAll("*")]
+        .filter((el) => el instanceof HTMLElement && !el.classList.contains("pg__sticker") && el.offsetWidth)
+        .map((el) => { const q = at(el); return { l: q.x - o.x, t: q.y - o.y, r: q.x - o.x + el.offsetWidth, b: q.y - o.y + el.offsetHeight }; });
+      const edge = 14, spine = 44, gap = 16;                  // keep off the page edges, the rings and the content
+      const minX = page.classList.contains("pg--r") ? spine : edge;
+      const maxX = W - (page.classList.contains("pg--l") ? spine : edge);
+      stickers.forEach((img) => {
+        img.style.right = img.style.bottom = "auto";
+        img.style.width = img.dataset.w || (img.dataset.w = img.style.width || "24%");
+        const ratio = img.naturalHeight / img.naturalWidth || 1;
+        let w = img.offsetWidth, spot = null;
+        for (let shrink = 0; shrink < 5 && !spot; shrink++, w *= 0.84) {
+          const h = w * ratio;
+          for (let i = 0; i < 300 && !spot; i++) {
+            const x = minX + rnd() * (maxX - minX - w), y = edge + rnd() * (H - 2 * edge - h);
+            const clear = x >= minX && y >= edge && taken.every((k) => x > k.r + gap || x + w < k.l - gap || y > k.b + gap || y + h < k.t - gap);
+            if (clear) spot = { x, y, w, h };
+          }
+        }
+        img.style.visibility = spot ? "visible" : "hidden";   // no free room: leave it off rather than cover something
+        if (!spot) return;
+        Object.assign(img.style, { left: spot.x + "px", top: spot.y + "px", width: spot.w + "px", transform: `rotate(${Math.round(rnd() * 28 - 14)}deg)` });
+        taken.push({ l: spot.x, t: spot.y, r: spot.x + spot.w, b: spot.y + spot.h });
+      });
+    });
+  }
+  // place once the pictures and fonts have their final sizes
+  function scatterWhenReady(spread) {
+    const pictures = [...spread.querySelectorAll("img")].map((img) => (img.complete ? null : new Promise((done) => { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); })));
+    Promise.all([document.fonts.ready, ...pictures]).then(() => { if (spread.isConnected) scatter(spread); });
+  }
+
   /* ---- build ---- */
   let spreadEl, leaves = [], boardL, countEl, metaEl, prevBtn, nextBtn, G = null;
   let phone = false, compactText = false, built = "", lastP = 0, ticking = false, dragging = false, justDragged = false, drag = null;
@@ -681,6 +771,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
     wrap.style.cssText = `--pw:${pw}px;--ph:${ph}px`;
     wrap.innerHTML = html;
     stageEl.appendChild(wrap);
+    scatterWhenReady(wrap);
     const meta = document.createElement("div");
     meta.className = "book__meta";
     meta.innerHTML = '<button type="button" aria-label="Previous page">‹</button><span class="book__count"></span><button type="button" aria-label="Next page">›</button>';
@@ -840,3 +931,16 @@ document.querySelectorAll("video[data-speed]").forEach((video) => {
   video.defaultPlaybackRate = rate;                         // survives the file (re)loading
   video.playbackRate = rate;
 });
+
+/* ===== For Fun gallery: click a page to see it bigger ===== */
+(() => {
+  const box = document.querySelector(".lightbox");
+  if (!box || !box.showModal) return;
+  const img = box.querySelector("img");
+  document.querySelectorAll(".snap__btn").forEach((b) => b.addEventListener("click", () => {
+    const small = b.querySelector("img");
+    img.src = small.src; img.alt = small.alt;
+    box.showModal();
+  }));
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });   // click outside the picture
+})();

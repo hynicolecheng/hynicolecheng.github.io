@@ -553,3 +553,90 @@ mark { background: none; color: #c0892a; font-weight: 500; }
 /* CoolClimate figure a / b captions match the two problem colours */
 .cs main #users .fig:nth-of-type(1) figcaption { color: var(--blue); }
 .cs main #users .fig:nth-of-type(2) figcaption { color: var(--purple); opacity: .8; }
+
+/* ===== design-process progress as a torn sheet of paper hanging from the top of the screen ===== */
+.cs main .timeline, .nav-hidden .timeline { position: relative; top: auto; }   /* the in-page bar no longer floats */
+.paper { position: fixed; left: 0; right: 0; top: 0; z-index: 9; filter: drop-shadow(0 4px 6px rgba(23, 35, 74, .18));
+  transform: translateY(-110%); visibility: hidden; transition: transform .45s cubic-bezier(.3, .8, .3, 1), visibility 0s .45s; }
+.paper.is-shown { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.3, .8, .3, 1); }
+.paper__sheet { position: relative; padding-bottom: 18px; background: #f7f2e6 radial-gradient(rgba(58, 89, 169, .16) 1px, transparent 1.4px) 0 0 / 18px 18px; }
+.paper__fibre { position: absolute; left: 0; right: 0; top: 0; bottom: -5px; background: #fffefa; }
+.paper__space { height: 6px; transition: height .35s cubic-bezier(.3, .8, .3, 1); }
+html:not(.nav-hidden) .paper__space { height: 90px; }                          /* room for the nav while it is showing */
+.paper__bar { --p: 0%; position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); width: var(--cs-col); margin: 0 auto; color: var(--blue); }
+.paper .tl { padding: 10px 6px 14px; }
+.paper .tl + .tl::before { background: rgba(58, 89, 169, .25); top: 10px; bottom: 14px; }
+.paper .tl.is-active .tl__n { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.paper .timeline__line { background: rgba(58, 89, 169, .18); height: 5px; border-radius: 3px; }
+.paper .timeline__line i { background: var(--blue); border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .paper, .paper.is-shown, .paper__space { transition: none; } }
+
+/* ===== in-page design process: a blue line with the steps on it (the pinned version is the torn paper) ===== */
+.cs main #timeline .timeline__bar { background: none; border-radius: 0; overflow: visible; color: var(--blue); }
+.cs main #timeline .timeline__bar::before { content: ""; position: absolute; inset: auto; top: 13px; left: calc(50% / var(--n, 3)); right: calc(50% / var(--n, 3)); width: auto; height: 3px; background: var(--blue); }
+.cs main #timeline .timeline__line { display: none; }
+.cs main #timeline .tl { display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: center; padding: 0 10px; opacity: 1; text-align: center; }
+.cs main #timeline .tl + .tl::before { display: none; }
+.cs main #timeline .tl__n { position: relative; display: grid; flex: none; width: 29px; height: 29px; border: 0; background: var(--blue); color: var(--white); box-shadow: 0 0 0 6px var(--white); }
+.cs main #timeline .tl__t { margin-top: 14px; }
+.cs main #timeline .tl__sub { flex-basis: auto; max-height: none; margin-top: 8px; color: var(--ink); opacity: 1; }
+.cs main #timeline .tl:hover .tl__t { text-decoration: underline; text-underline-offset: 5px; }
+/* phone: line down the left, text to the right of each dot */
+@media (max-width: 560px) {
+  .cs main #timeline .timeline__bar { grid-template-columns: minmax(0, 1fr); }
+  .cs main #timeline .timeline__bar::before { display: none; }
+  .cs main #timeline .tl { position: relative; display: grid; grid-template-columns: 29px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; align-content: start; align-items: start; justify-items: start; padding: 0 0 var(--block-gap); text-align: left; }
+  .cs main #timeline .tl:not(:has(~ .tl)) { padding-bottom: 0; }
+  .cs main #timeline .tl__n { grid-column: 1; grid-row: 1 / span 2; z-index: 1; }
+  .cs main #timeline .tl__t { grid-column: 2; grid-row: 1; margin: 0; padding-top: 5px; text-align: left; }
+  .cs main #timeline .tl__sub { grid-column: 2; grid-row: 2; margin-top: 6px; text-align: left; }
+  .cs main #timeline .tl__sub * { text-align: left; }
+  .cs main #timeline .tl:has(~ .tl)::after { content: ""; position: absolute; top: 14px; bottom: -14px; left: 13px; width: 3px; height: auto; background: var(--blue); }
+}
+
+/* highlighted sentence: black text on light blue */
+.cs mark { background: var(--blue-soft); color: #000; padding: .08em .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* MagIC GUI: the company logo beside the background text */
+.cs main .split--device .device--logo { width: 100%; max-width: 340px; }
+
+/* role lists have no bullets, so no indent: items line up under their heading like the paragraphs beside them */
+.cs main .role ul { padding-left: 0; }
+.cs main .role ul li + li { margin-top: var(--para-gap); }
+@media (max-width: 860px) { .cs main .role ul, .cs main .role ul li { text-align: center; } }
+
+/* ===== CoolClimate user testing: methods, what changed, what is next ===== */
+.cs main #testing .ut-methods { display: grid; grid-template-columns: 1fr 1fr; gap: var(--block-gap); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
+.cs main #testing .ut-methods li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 18px 20px; background: var(--blue); border-radius: var(--img-radius); color: var(--white); font-weight: 600; text-align: left; }
+.cs main #testing .ut-methods svg { flex: none; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cs main #testing .ut-changes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--block-gap); margin-top: var(--head-gap); }
+.cs main #testing .ut-change { display: flex; flex-direction: column; margin: 0; }
+.cs main #testing .ut-change__shot { display: flex; align-items: center; justify-content: center; aspect-ratio: 2.4; padding: 14px; border: 1px solid rgba(58, 89, 169, .22); border-radius: var(--img-radius); }
+.cs main #testing .ut-change__shot img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--img-radius); }
+.cs main #testing .ut-change figcaption { margin: 0; padding: 0; text-align: left; color: var(--ink); }
+.cs main #testing .ut-change p { margin: 0; }
+@media (max-width: 860px) {
+  .cs main #testing .ut-change figcaption { text-align: center; }
+}
+@media (max-width: 640px) {
+  .cs main #testing .ut-methods, .cs main #testing .ut-changes { grid-template-columns: minmax(0, 1fr); }
+  .cs main #testing .ut-methods li { flex-direction: column; text-align: center; }
+}
+/* stacked: screenshot, then its sentence */
+@media (max-width: 640px) {
+  .cs main #testing .ut-change figcaption { display: contents; }
+  .cs main #testing .ut-change p { margin-top: var(--para-gap); text-align: center; }
+}
+.cs main #testing p.gap-top { margin-top: var(--row-gap); }
+/* both screenshot frames the same height, so the two sentences line up */
+.cs main #testing .ut-change__shot { position: relative; flex: none; }
+.cs main #testing .ut-change__shot img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); }
+.cs main #testing .ut-change p { padding-top: 0; margin-top: var(--para-gap); }
+.cs main #testing .ut-methods li, .cs main #testing .ut-methods svg { color: var(--white); }
+
+/* ===== every numbered list: blue circle numbers, one spacing ===== */
+.cs main ol.nums { display: grid; gap: 8px; margin: var(--head-gap) 0 var(--para-gap); padding: 0; list-style: none; counter-reset: nums; text-align: left; }
+.cs main ol.nums:last-child { margin-bottom: 0; }
+.cs main ol.nums > li { position: relative; counter-increment: nums; min-height: 26px; margin: 0; padding: 3px 0 0 40px; text-align: left; }
+.cs main ol.nums > li::before { content: counter(nums); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: var(--white); font: 400 var(--fs-body)/1 var(--font-display); }
+@media (max-width: 860px) { .cs main ol.nums { width: fit-content; max-width: 100%; margin-inline: auto; } }

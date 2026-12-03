@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=98">
-  <link rel="stylesheet" href="casestudy.css?v=85">
+  <link rel="stylesheet" href="styles.css?v=101">
+  <link rel="stylesheet" href="casestudy.css?v=105">
 </head>
 <body class="cs">
 
@@ -23,11 +23,11 @@
           </button>
           <ul class="dropdown__menu" id="exp-menu">
             <li><a href="magchipr.html">MagChipR Platform</a></li>
-            <li><a href="coolclimate.html">coolclimate calculator</a></li>
+            <li><a href="coolclimate.html">CoolClimate Calculator</a></li>
             <li><a href="magicgui.html">MagIC GUI</a></li>
           </ul>
         </li>
-        <li><a class="nav__link" href="index.html#for-fun">For Fun</a></li>
+        <li><a class="nav__link" href="forfun.html">For Fun</a></li>
       </ul>
 
       <a class="nav__logo" href="index.html" aria-label="Nicole Cheng, home">
@@ -46,13 +46,20 @@
     <section class="cs-title cs-title--nohero">
       <div class="wrap">
         <h1 class="cs-title__h1">CoolClimate Calculator</h1>
-        <div class="role">
-          <h2 class="role__label">My Role</h2>
-          <p>As the sole designer, I was tasked to redesign the 10 year old tool to improve the overall user experience and interface. After some meetings with my research lead, we determined that this project would be split into two sub-projects:</p>
-          <ol>
-            <li>the overall user experience and interface</li>
-            <li>the results tab, the "Take Action" page.</li>
-          </ol>
+        <p class="cs-summary">A web tool embedded in hundreds of educational websites that calculates a user's carbon emissions and gives them an action plan to reduce their footprint.</p>
+        <div class="role-grid">
+          <div class="role">
+            <h2 class="role__label">My Role</h2>
+            <p><strong>Sole UX/UI Designer, Research Position</strong></p>
+            <p>I redesigned the 10-year-old tool using the Lean UX process to improve the quiz experience and the results page ("Take Action").</p>
+          </div>
+          <div class="role">
+            <h2 class="role__label">Impact</h2>
+            <ul>
+              <li>Interviewed 5 users and ran 2 rounds of think-aloud studies.</li>
+              <li>Reduced time needed to complete quiz, clarified results page.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -63,8 +70,8 @@
         <div class="split split--text-first split--mock">
           <div class="split__body">
             <h2 class="cs-h2">Background</h2>
-            <p class="lead">CoolClimate calculator is a tool that is currently embedded into hundreds of educational websites that helps calculate the user's carbon emissions, and gives an action plan to improve their carbon footprint.</p>
-            <p>As my first steps, I guided my research lead through multiple meetings to understand the current purpose and usage of the decade-long shipped product, and what the intended purpose of tackling a re-design was.</p>
+            <p class="lead">The CoolClimate Network is a program affiliated with the University of California to provide climate tools and research geared towards finding climate solutions. Solutions and software are used by over 1,000 researchers and policymakers across 459 California cities.</p>
+            <p>Throughout this role, I proactively guided my research lead through multiple meetings to consistently understand and align on the current purpose and usage of the decade-long shipped product, and what the intended purpose of tackling a re-design was.</p>
           </div>
           <div class="figs">
             <div class="mockups">
@@ -91,7 +98,6 @@
       <div class="wrap wrap--narrow">
         <h2 class="cs-h2 cs-h2--sm">Design Process: Lean UX</h2>
         <p>The research position moved quickly with a small team, so I worked in short Lean UX loops of <strong class="accent">Think, Make, Check</strong>: frame the problem and learn from users, make a design, then check it with quick tests before the next pass.</p>
-        <p><a class="skip" href="#hifi">Skip to Hi-Fidelity Pages</a></p>
       </div>
     </section>
 
@@ -160,7 +166,7 @@
             <p><strong>Target User:</strong> Average students and individuals with no experience or knowledge on environmentalism or sustainability interested in learning more.</p>
             <h2 class="cs-h2 cs-h2--sm cs-h2--gap">User Interviews</h2>
             <p>With this in mind, I conducted 5 user interviews from the target user demographic, and found two recurring pain points with the existing tool for each sub-project:</p>
-            <ol>
+            <ol class="nums">
               <li>Users often found the questions <strong class="accent">required too many steps and input fields</strong>, which resulted in frustration and <strong>took them longer</strong> than expected to complete the quiz (figure a).</li>
               <li>How the "Take Action" page (figure b) only had a list of over 50 action items that caused <strong>fatigue</strong>. Most users did <strong class="accent-2">not scroll past the first 10 items</strong> and <strong class="accent-2">did not interact further into the tool</strong>.</li>
             </ol>
@@ -235,21 +241,39 @@
       <div class="wrap wrap--narrow">
         <h2 class="cs-h2 cs-h2--sm">User Testing</h2>
         <p>Due to the rapid R&amp;D stages of the research position, I was unable to conduct formal user testing, but I was able to do the following:</p>
-        <ul>
-          <li>Think-Aloud Studies</li>
-          <li>Discussions with fellow team members</li>
+        <ul class="ut-methods">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v16H15l-7 6v-6H4z"/><path d="M10 12h12M10 17h8"/></svg>
+            Think-Aloud Studies
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="12" r="3"/><path d="M3 26c0-5 3.500-8 8-8s8 3 8 8M21 19c5 0 8 2.500 8 7"/></svg>
+            Discussions with fellow team members
+          </li>
         </ul>
+
         <p class="gap-top">Through these quick tests, I was able to make adjustments to my pages below:</p>
-        <ul>
-          <li>Changing the food section questions to remove the need for real number input for calories</li>
-          <li>Adding the small, medium, and large icons for the car transport option to help with backend calculations</li>
-        </ul>
+        <div class="ut-changes">
+          <figure class="ut-change">
+            <div class="ut-change__shot"><img src="images/coolclimate/final/test-food.webp" width="869" height="331" alt="Food page with category sliders and person icons for daily intake" loading="lazy"></div>
+            <figcaption>
+              <p>Changing the food section questions to remove the need for real number input for calories</p>
+            </figcaption>
+          </figure>
+          <figure class="ut-change">
+            <div class="ut-change__shot"><img src="images/coolclimate/final/test-car.webp" width="483" height="172" alt="Car entry with small, medium and large car size buttons" loading="lazy"></div>
+            <figcaption>
+              <p>Adding the small, medium, and large icons for the car transport option to help with backend calculations</p>
+            </figcaption>
+          </figure>
+        </div>
+
         <p class="gap-top">If I had more time, I would:</p>
-        <ul>
+        <ol class="nums">
           <li>Improve the shopping section</li>
           <li>Improve card design for all sections</li>
           <li>Conduct more user tests to see what else I could improve</li>
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -258,11 +282,11 @@
       <div class="wrap wrap--narrow">
         <h2 class="cs-h2 cs-h2--sm">Reflections</h2>
         <p>My time as an undergraduate researcher was challenging, but I was really grateful that my research lead allowed me to improve my design and research skills! Some of the biggest learnings I had through this position are:</p>
-        <ul>
+        <ol class="nums">
           <li>Taking initiative and undertaking the role of defining my project scope and overall product mission</li>
           <li>Learning how to advocate for the full design in a world of rapid AI development</li>
           <li>Working closely with developers and data analysts to ensure my designs reflect all input needed for calculations</li>
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -351,6 +375,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=72"></script>
+  <script src="script.js?v=77"></script>
 </body>
 </html>
