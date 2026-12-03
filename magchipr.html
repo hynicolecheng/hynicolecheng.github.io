@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MagChipR Device &amp; Workflow · Nicole Cheng</title>
+  <meta name="description" content="Lead UX design and research for MagIC Lifescience's MagChipR point-of-care diagnostic device, built to earn CLIA-waived status.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="casestudy.css?v=41">
+</head>
+<body class="cs">
+
+  <header class="nav">
+    <nav class="nav__inner" aria-label="Main">
+      <ul class="nav__side nav__side--left">
+        <li class="dropdown">
+          <button class="nav__link dropdown__toggle" aria-expanded="false" aria-controls="exp-menu">
+            Experience
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown__menu" id="exp-menu">
+            <li><a href="magchipr.html">magic lifescience</a></li>
+            <li><a href="coolclimate.html">coolclimate calculator</a></li>
+            <li><a href="index.html#cookup-hookup">cookup hookup</a></li>
+          </ul>
+        </li>
+        <li><a class="nav__link" href="index.html#for-fun">For Fun</a></li>
+      </ul>
+
+      <a class="nav__logo" href="index.html" aria-label="Nicole Cheng, home">
+        <img src="images/logo.png" alt="" width="86" height="60">
+      </a>
+
+      <ul class="nav__side nav__side--right">
+        <li><a class="nav__link" href="index.html#resume">Resume</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- TITLE + ROLE -->
+    <section class="cs-title">
+      <img class="cs-hero" src="images/magchipr/hero.png" alt="The MagChipR device with its touchscreen home screen showing hexagon buttons">
+      <div class="wrap">
+        <h1 class="cs-title__h1">MagChipR Device &amp; Workflow</h1>
+        <ul class="pills pills--light">
+          <li>Lead UX Design</li>
+          <li>AI Tools</li>
+          <li>Point of Care Interface</li>
+          <li>Double Diamond</li>
+          <li>Team Size: 13</li>
+          <li>June 2025 - Present</li>
+        </ul>
+        <div class="role">
+          <h2 class="role__label">My Role</h2>
+          <p>As lead UX Designer and Researcher at MagIC Lifescience, my main objective is to ensure our diagnostic device is simple and easy to use (CLIA waived). Deliverables included the following:</p>
+          <ol>
+            <li>Optimized device GUI screens, instructions-for-use, &amp; workflow for CLIA-waived decentralized labs</li>
+            <li>Rigorous user testing of all user workflow-related decisions</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="cs-section">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2">A Point-of-Care Device <span class="accent">needs</span> to be intuitive, by law</h2>
+        <p class="lead">Magic Lifescience is a medical diagnostics company designing the MagChipR™ Platform, a point of care diagnostic platform that provides rapid antibiotic resistance and pathogen results at a lower cost. In the United States, to release such a device means adhering to strict FDA guidelines, specifically gaining the CLIA waived status.</p>
+        <p class="lead">In other words, the device's workflow must be so intuitive that <mark>non-technical users across diverse age groups and technical literacy levels can complete critical specimen workflows without any training.</mark> Failure to achieve this standard means we fail to release a PoC device that could help millions. My role as lead UX designer and researcher is to ensure we achieve CLIA waived status with our user-facing interface, instructions-for-use, and workflow, as well as any usability testing necessary.</p>
+      </div>
+    </section>
+
+    <!-- DESIGN PROCESS: heading, then a sticky timeline bar that tracks scroll progress -->
+    <section class="cs-section cs-section--head" id="process">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Design Process: Double Diamond</h2>
+        <p><a class="skip" href="#my-process">Skip to Final Designs</a></p>
+      </div>
+    </section>
+
+    <nav class="timeline" id="timeline" aria-label="Design process progress">
+      <div class="timeline__bar">
+        <a class="tl" href="#discover" data-target="discover">
+          <span class="tl__n">1</span>
+          <span class="tl__t">Discover &amp; Define</span>
+          <span class="tl__sub">Onboarding During User Interviews</span>
+        </a>
+        <a class="tl" href="#develop" data-target="develop">
+          <span class="tl__n">2</span>
+          <span class="tl__t">Develop</span>
+          <span class="tl__sub">1. Usability Testing: Formative Study &amp; Learnings<br>2. Workflow Improvements<br>3. Additional User Testing</span>
+        </a>
+        <a class="tl" href="#my-process" data-target="my-process">
+          <span class="tl__n">3</span>
+          <span class="tl__t">Deliver</span>
+          <span class="tl__sub">Final Screens</span>
+        </a>
+        <span class="timeline__line" aria-hidden="true"><i></i></span>
+      </div>
+    </nav>
+
+    <!-- DISCOVER & DEFINE -->
+    <section class="cs-section" id="discover">
+      <div class="wrap wrap--narrow">
+        <p class="label">Discover &amp; Define</p>
+        <h2 class="cs-h2 cs-h2--md">Shadowing the User Interviews to Define Problem Statement</h2>
+        <p>When I joined full-time in June 2025, MagIC Lifescience was in the midst of conducting user interviews. My role was to listen and take notes during the remaining interviews. Post-interview, we agreed on the following problem statement:</p>
+        <blockquote class="quote">How might we adapt the device interface’s language, workflow, and visual prompts for non-laboratory workers, so they can run tests safely?</blockquote>
+      </div>
+      <img class="bleed" src="images/magchipr/interview-photo.png" alt="Two teammates reviewing sticky notes on a wall during user interview synthesis" loading="lazy">
+    </section>
+
+    <!-- DEVELOP: INITIAL SCREENS -->
+    <section class="cs-section" id="develop">
+      <div class="wrap wrap--narrow">
+        <p class="label">Develop</p>
+        <h2 class="cs-h2 cs-h2--md">Initial Screen Development</h2>
+        <p>Screen development for the prototype demo unit had already started with an external contractor. I monitored UI/UX changes to keep the screens aligned with the assay workflow. Priorities were:</p>
+        <ul class="checks">
+          <li>Minimizing English text</li>
+          <li>Hashing out full workflow</li>
+          <li>Rapid prototyping development</li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="panel panel--screens">
+          <figure class="collage">
+            <div class="collage__imgs collage__imgs--a">
+              <img src="images/magchipr/wireframe-1.png" alt="Contractor wireframe: test complete results screen" loading="lazy">
+              <img src="images/magchipr/wireframe-2.png" alt="Contractor wireframe: results with sample table" loading="lazy">
+              <img src="images/magchipr/wireframe-3.png" alt="Contractor wireframe: workflow step icons" loading="lazy">
+            </div>
+            <figcaption>Proposed wireframes from contractor</figcaption>
+          </figure>
+          <figure class="collage">
+            <div class="collage__imgs collage__imgs--b">
+              <img src="images/magchipr/developed-1.png" alt="Developed screen: test complete with green check" loading="lazy">
+              <img src="images/magchipr/developed-2.png" alt="Developed screen: results table" loading="lazy">
+              <img src="images/magchipr/developed-3.png" alt="Developed screen: home menu with hexagon buttons" loading="lazy">
+            </div>
+            <figcaption>Initial developed screens</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATIVE STUDY -->
+    <section class="cs-section" id="formative">
+      <div class="wrap">
+        <div class="split">
+          <img class="split__img" src="images/magchipr/study-photo.jpg" alt="A participant running the workflow on the device during the formative study" loading="lazy">
+          <div class="split__body">
+            <h2 class="cs-h2 cs-h2--sm">The First End-to-End Formative Study</h2>
+            <ul class="pills">
+              <li>1 physician</li>
+              <li>6 nurses</li>
+              <li>2 medical assistants</li>
+            </ul>
+            <p>The formative study was a week-long usability study that tested the full end-to-end workflow in a high-throughput STI testing location: Atlanta, Georgia.</p>
+            <p>This was a series of 60-minute, unmoderated usability tests where target users, medical professionals that work in CLIA labs, ran through the entire workflow with no prior training. We observed and analyzed results to inform workflow improvements.</p>
+          </div>
+        </div>
+      </div>
+      <img class="bleed bleed--gap" src="images/magchipr/study-wide.png" alt="A participant loading a sample into the MagChipR device during testing" loading="lazy">
+    </section>
+
+    <!-- UX RESEARCH STUDIES -->
+    <section class="cs-section" id="studies">
+      <div class="wrap">
+        <p class="label">UX Research Studies</p>
+        <div class="split">
+          <img class="split__img" src="images/magchipr/studies-device.jpg" alt="The device next to a sample tube and test materials" loading="lazy">
+          <div class="split__body">
+            <h2 class="cs-h2 cs-h2--sm">Designing Upcoming Studies While Balancing Software Engineering Projects</h2>
+            <p>Following the formative study, I led efforts to isolate each workflow step and improve features at a smaller scale for an eventual second End-to-end workflow study.</p>
+            <p>This meant planning, designing, leading, and synthesizing each study with limited time and budget, as I was still developing internal software for other projects. This also meant interviewees in these studies were not part of the official target user pool.</p>
+          </div>
+        </div>
+        <div class="split split--gap">
+          <img class="split__img" src="images/magchipr/studies-sheet.png" alt="A usability testing planning spreadsheet" loading="lazy">
+          <div class="split__body">
+            <h2 class="cs-h2 cs-h2--sm">UX Research Studies</h2>
+            <p>I primarily used <strong class="accent">Moderated Usability Testing</strong> for software workflow testing because of two reasons:</p>
+            <ol>
+              <li>The workflow uses physical components</li>
+              <li>FDA clearance requires an intuitive workflow with no training, making usability testing preferred to identify friction points.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY INSIGHTS -->
+    <section class="cs-section" id="insights">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Key insights &amp; Learnings from All User Testing</h2>
+        <p>At the end of the interviews, we synthesized our thoughts through affinity mapping, citing critical pain points throughout each of the user interviews. It was through these that we were able to pinpoint our key software learnings moving forward!</p>
+        <ul class="steps">
+          <li><span class="steps__n">1</span><strong>Complex language</strong><em>FDA Guidelines</em></li>
+          <li><span class="steps__n">2</span><strong>Small Buttons</strong><em>Accessibility</em></li>
+          <li><span class="steps__n">3</span><strong>Unclear Login</strong><em>Hick's Law</em></li>
+          <li><span class="steps__n">4</span><strong>Can't Find Scanner</strong><em>No Signifiers</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WORKFLOW IMPROVEMENTS -->
+    <section class="cs-section" id="workflow">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Workflow Improvements &amp; Implementation in Code</h2>
+        <p>Taking the key learnings from the usability testing, I worked on designing and implementing the new screens onto the device, with the added challenge of incorporating MagIC's branding into the screens. After designing, I implement the screens in Blazor, the coding language used for the frontend.</p>
+        <ul class="steps steps--fix">
+          <li><span class="steps__n">1</span><em>FDA Guidelines</em><strong>Results Page uses common disease name, rather than scientific name</strong></li>
+          <li><span class="steps__n">2</span><em>Accessibility</em><strong>New button hierarchy uses more screen space &amp; keyboard layout changes</strong></li>
+          <li><span class="steps__n">3</span><em>Hick's Law</em><strong>Default badge login with manual entry keyboard in corner</strong></li>
+          <li><span class="steps__n">4</span><em>No Signifiers</em><strong>Jumping carrot animation with 'Scan ID Below' text</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AI AS A DESIGN TOOL -->
+    <section class="cs-section" id="ai">
+      <div class="wrap">
+        <div class="split split--center split--diamond">
+          <div class="diamond" role="img" aria-label="Divergent then convergent diamond diagram">
+            <div class="diamond__half diamond__half--div">
+              <img src="images/magchipr/diagrams/double-diamond.svg" alt="">
+              <span class="diamond__label">Divergent</span>
+              <div class="diamond__text">
+                <p>Parallelizing AI Prompt ideation given a set of 'rules'. Focus on quantity, like in standard ideation exercises</p>
+              </div>
+            </div>
+            <div class="diamond__half diamond__half--con">
+              <svg viewBox="0 0 215 190" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 L1 189 L214 95 Z" fill="none" stroke="#3a59a9" stroke-width="2"/></svg>
+              <span class="diamond__label">Convergent</span>
+              <div class="diamond__text">
+                <p>Take inspiration and find <strong>new</strong> ideas from generated content. <strong>Transform</strong> these ideas into interactive, hi-fi prototypes</p>
+              </div>
+            </div>
+          </div>
+          <div class="split__body">
+            <h2 class="cs-h2 cs-h2--sm">Using AI as a Design Tool for Rapid Prototyping</h2>
+            <p>I believe that AI can speed up the divergent phase of design (replacing exercises such as Crazy 8's and handwritten sticky notes) and help build interactive, high-fidelity prototypes, as long as human judgment remains at its core. This allows me to move quickly towards user testing with real people, and iterate at a faster pace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY PROCESS -->
+    <section class="cs-section" id="my-process">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">My Process</h2>
+        <div class="process-bar">
+          <p>My process starts with divergent ideation for a specific screen. I sketch low-fidelity concepts in Figma, then seed three AI design agents in parallel with the same prompts. I'm after quantity at this stage, with the most diverse ideation as possible, so I try not to prompt the agents with many of my personal ideas.</p>
+        </div>
+        <div class="process-box">
+          <p>95% of the outputs aren't useful, but the remaining 5% spark ideas that push my original sketches further. I combine pieces of the strongest options, then iterate between Figma and Claude Design until I have 3-5 interactive, high-fidelity prototypes ready for peer feedback within two days.</p>
+        </div>
+      </div>
+      <div class="wrap wrap--narrow">
+        <div class="panel panel--ai">
+          <figure class="ai-iter">
+            <div class="ai-iter__imgs">
+              <img src="images/magchipr/ai-iterations-1.png" alt="Grid of rough AI-generated login screen options" loading="lazy">
+              <img src="images/magchipr/ai-iterations-2.png" alt="More login screen iterations" loading="lazy">
+            </div>
+            <figcaption>100+ iterations to brainstorm Login options. All are rough ideas, used for my inspiration. I take pieces that I like from various options, add my own ideas, and polish them.</figcaption>
+          </figure>
+          <video class="ai-video" src="images/magchipr/ai-prototypes.mp4" autoplay loop muted playsinline aria-label="Screen recording of an interactive high-fidelity prototype"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTIONS -->
+    <section class="cs-section" id="reflections">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Reflections</h2>
+        <p>Because MagIC Lifescience is a small startup company with a hefty load of R&amp;D to complete, as both the sole UX Designer and Researcher and sole Software Engineer, balancing all my tasks has been a challenge, but has provided me with so many opportunities to grow fast. I am extremely grateful for my team to allow me to grow as a designer despite being mostly trained in computer science. Some of my biggest learnings include:</p>
+        <ol>
+          <li>Design thinking</li>
+          <li>Consistently managing priorities as my own unofficial Project Manager</li>
+          <li>Advocating for user experience in other projects I'm involved in</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner">
+      <h2 class="footer__title">Let’s work together</h2>
+      <p>Want to chat about design? Say hi!</p>
+      <a class="btn btn--light" href="index.html">Back to home</a>
+      <p class="footer__small">© Nicole Cheng</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=18"></script>
+</body>
+</html>

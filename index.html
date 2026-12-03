@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nicole Cheng · UX Designer</title>
+  <meta name="description" content="Nicole Cheng is a UX Designer with a technical background, crafting full end-to-end designs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=36">
+</head>
+<body>
+
+  <header class="nav">
+    <nav class="nav__inner" aria-label="Main">
+      <ul class="nav__side nav__side--left">
+        <li class="dropdown">
+          <button class="nav__link dropdown__toggle" aria-expanded="false" aria-controls="exp-menu">
+            Experience
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown__menu" id="exp-menu">
+            <li><a href="magchipr.html">magic lifescience</a></li>
+            <li><a href="coolclimate.html">coolclimate calculator</a></li>
+            <li><a href="#cookup-hookup">cookup hookup</a></li>
+          </ul>
+        </li>
+        <li><a class="nav__link" href="#for-fun">For Fun</a></li>
+      </ul>
+
+      <a class="nav__logo" href="#top" aria-label="Nicole Cheng, home">
+        <img src="images/logo.png" alt="" width="86" height="60">
+      </a>
+
+      <ul class="nav__side nav__side--right">
+        <li><a class="nav__link" href="#resume">Resume</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Hi! I'm Nicole Cheng</h1>
+          <div class="hero__copy">
+            <p><strong>Bad designs demand attention.</strong><br>
+              My goal is to make interfaces so seamless, they are invisible to the user.</p>
+            <p>I’m a <strong>UX Designer</strong> with a technical background, crafting full end-to-end designs!</p>
+            <p>I graduated at <strong>UC Berkeley</strong> with a bachelors in Computer Science and certification in Design.</p>
+          </div>
+        </div>
+
+        <aside class="sheet" id="sticker-sheet" aria-label="Sticker sheet">
+          <div class="sheet__head">
+            <h2 class="sheet__title">sticker sheet</h2>
+            <button class="sheet__clear" id="sticker-clear" type="button" hidden>peel all off</button>
+          </div>
+          <div class="sheet__grid" id="sticker-grid"></div>
+          <p class="sheet__hint">drag a sticker anywhere on the page. double-click to un-stick.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="work__head">
+          <h2 id="work-title" class="section-title">Selected work</h2>
+        </div>
+
+        <article class="case" id="magic-lifescience">
+          <a class="case__media" href="magchipr.html" aria-label="magic lifescience case study">
+            <img src="images/magic-lifescience.png" alt="magic lifescience device and interface" loading="lazy">
+          </a>
+          <div class="case__body">
+            <span class="case__num">01</span>
+            <h3 class="case__title">magic lifescience</h3>
+            <p class="case__desc">Formative Study, Usability Testing, UX/UI Design</p>
+          </div>
+        </article>
+
+        <article class="case case--flip" id="coolclimate">
+          <a class="case__media case__media--duo" href="coolclimate.html" aria-label="coolclimate calculator case study">
+            <img src="images/coolclimate.png" alt="coolclimate calculator screens" loading="lazy">
+          </a>
+          <div class="case__body">
+            <span class="case__num">02</span>
+            <h3 class="case__title">coolclimate calculator</h3>
+            <p class="case__desc">UI/UX design</p>
+          </div>
+        </article>
+
+        <article class="case" id="cookup-hookup">
+          <a class="case__media" href="#cookup-hookup" aria-label="cookup hookup case study">
+            <img src="images/cookup-hookup.png" alt="cookup hookup screens" loading="lazy">
+          </a>
+          <div class="case__body">
+            <span class="case__num">03</span>
+            <h3 class="case__title">cookup hookup</h3>
+            <p class="case__desc">UI/UX Design, Design Process</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner">
+      <h2 class="footer__title">Let’s work together</h2>
+      <p>Want to chat about design? Say hi!</p>
+      <a class="btn btn--light" href="mailto:">Get in touch</a>
+      <p class="footer__small" id="for-fun"><span id="resume"></span>© Nicole Cheng</p>
+    </div>
+  </footer>
+
+  <div class="sticker-layer" id="sticker-layer"></div>
+
+  <script src="script.js?v=18"></script>
+</body>
+</html>
