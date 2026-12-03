@@ -591,7 +591,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
   /* ---- pages ---- */
   const coverPage = () => `
     <div class="pg pg--cover">
-      <img class="cover__photo" src="images/nicole.jpg" alt="Portrait of Nicole Cheng smiling, wearing round glasses and a navy blazer">
+      <span class="cover__snap"><img class="cover__photo" src="images/nicole-grad.webp?v=3" alt="Nicole Cheng smiling in a cream dress and a navy UC Berkeley graduation stole"></span>
       <h2 class="cover__title">flip through my scrapbook of case studies!</h2>
       <p class="cover__years">2024–2026</p>
       <p class="cover__scroll">scroll me!</p>
@@ -699,7 +699,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
   function build() {
     const vw = innerWidth, vh = innerHeight;
     phone = vw < 760;
-    textEl.style.transform = ""; copyEl.style.opacity = ""; textEl.style.width = ""; textEl.style.marginLeft = "";   // measure the intro where it naturally sits
+    textEl.style.transform = ""; textEl.style.pointerEvents = ""; copyEl.style.opacity = ""; textEl.style.width = ""; textEl.style.marginLeft = "";   // measure the intro where it naturally sits
     const sr = stageEl.getBoundingClientRect();
     const wr = stageEl.querySelector(".hero__inner").getBoundingClientRect();
     const rgT = document.createRange(); rgT.selectNodeContents(titleEl);
@@ -707,15 +707,13 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
     const measure = () => { const tr = textEl.getBoundingClientRect(); return { L0: tr.left - sr.left, T0: tr.top - sr.top, Ht: tr.height, Wt: tr.width }; };
 
     let m = measure(), pw, ph, sc, coverW, sideBySide, f, titleBox, Hopen;
-    compactText = phone;
+    compactText = true;                       // open book: only the name stays above it, on every screen
     for (let pass = 0; pass < 2; pass++) {
       titleBox = rgT.getBoundingClientRect();
       if (phone) { f = 0.8; Hopen = titleBox.height * f; ph = Math.round(clamp(vh - (navH + Hopen + 14) - 72, 300, 640)); pw = vw - 30; }
       else {
-        f = 0.74; Hopen = m.Ht * f;
-        let room = vh - (navH + 2 + Hopen + 24) - 76;
-        compactText = room < 380;                                      // short screens: only the name stays above the book
-        if (compactText) { f = 0.8; Hopen = titleBox.height * f; room = vh - (navH + 2 + Hopen + 14) - 76; }
+        f = 0.8; Hopen = titleBox.height * f;
+        const room = vh - (navH + 2 + Hopen + 14) - 76;
         ph = Math.round(clamp(room, 300, 560)); pw = Math.round(Math.min(ph * 0.84, (vw - 120) / 2));
       }
       // side by side when the book fits beside the intro (the intro narrows to make room); otherwise below it, as wide as the book
@@ -723,8 +721,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
       const availR = wr.width - textW - 56;
       sideBySide = !phone && Math.min(pw * 0.95, availR) >= 230;
       if (sideBySide) {
-        textEl.style.width = textW + "px"; textEl.style.marginLeft = "";
-        coverW = Math.min(pw * 0.95, availR); sc = coverW / pw;
+        // the intro and the closed book sit together in the middle, a fixed gap apart, however wide the screen is
+        coverW = Math.min(pw * 0.95, availR, Math.min(vh * 0.56, 540) * 0.84); sc = coverW / pw;
+        textEl.style.width = textW + "px";
+        textEl.style.marginLeft = Math.max(0, (wr.width - (textW + 56 + coverW)) / 2) + "px";
       } else {
         coverW = Math.min(wr.width, 420, pw);
         let tw = Math.max(coverW, 260);
@@ -747,7 +747,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
       if (ph * sc > room) { sc = clamp(room / ph, 0.4, sc); coverW = pw * sc; }
     }
     closed = sideBySide
-      ? { x: wr.right - coverW, y: m.T0 + m.Ht / 2, s: sc }
+      ? { x: sr.left + m.L0 + m.Wt + 56, y: m.T0 + m.Ht / 2, s: sc }
       : { x: vw / 2 - coverW / 2, y: m.T0 + m.Ht + 16 + (ph * sc) / 2, s: sc };
     G = { vw, vh, open, closed, text, pw, ph, cx0: vw / 2, cy0: vh / 2 + 24 };
     built = [vw, vh, phone].join("|");
@@ -804,6 +804,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
     spreadEl.style.transform = `translate(${lerp(closed.x, open.x, tt) - cx0}px, ${lerp(closed.y, open.y, tt) - cy0}px) scale(${lerp(closed.s, open.s, tt)})`;
     const fs = lerp(1, text.f, tt);
     textEl.style.transform = `translate(${text.tx * tt}px, ${text.ty * tt}px) scale(${fs})`;
+    textEl.style.pointerEvents = tt > 0.4 ? "none" : "";           // once the book is open, the intro's box must not swallow taps on it
     if (compactText) { copyEl.style.opacity = String(1 - clamp(tt * 2.4)); copyEl.style.pointerEvents = tt > 0.4 ? "none" : ""; }
     boardL.style.opacity = String(clamp(tt * 2.5 - 0.8));
     leaves.forEach((lf, k) => {
@@ -856,7 +857,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
     if (!drag) return;
     drag.v = e.clientX - drag.lastX; drag.lastX = e.clientX;
     if (!drag.moved) {
-      if (Math.abs(e.clientX - drag.x0) < 6) return;
+      if (Math.abs(e.clientX - drag.x0) < (e.pointerType === "touch" ? 14 : 6)) return;   // a wobbly tap is still a tap
       drag.moved = true; dragging = true; stageEl.classList.add("is-dragging");
     }
     let tt;

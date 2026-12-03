@@ -19,9 +19,9 @@
   --fs-h2: clamp(1.5rem, 3vw, 1.875rem);         /* 24-30px  section headings */
   --fs-h3: clamp(1.125rem, 2vw, 1.3125rem);      /* 18-21px  sub-headings, card titles */
   --fs-h4: .9375rem;                              /* 15px     labels, small headings */
-  --fs-lead: .875rem;                             /* 14px     intro text */
-  --fs-body: .75rem;                              /* 12px     body, nav, buttons */
-  --fs-small: .6875rem;                           /* 11px     captions, tags */
+  --fs-lead: .9375rem;                             /* 15px     intro text */
+  --fs-body: .9375rem;                              /* 15px     body, nav, buttons */
+  --fs-small: .9375rem;                           /* 15px     captions, tags */
   --fs-xs: .625rem;                               /* 10px     diagram text only */
   --font-display: "Bagel Fat One", system-ui, sans-serif;
   --font-body: "Bricolage Grotesque", system-ui, sans-serif;
@@ -508,3 +508,21 @@ img.shot, img.split__img, video.split__img, video.split__video, video.ai-video, 
   .about__photo { order: -1; }
   .about p { margin: 0; max-width: 52ch; }
 }
+
+/* 15px navbar on narrow screens: keep each link on one line */
+.nav__link { white-space: nowrap; }
+@media (max-width: 480px) {
+  .nav__inner { padding-inline: 10px; column-gap: 4px; }
+  .nav__side { gap: 10px; }
+  .nav__side .nav__link { padding-inline: 0; }
+  .nav__logo img { width: 56px; height: auto; }
+}
+
+/* scrapbook cover: one big taped photo with the lettering under it, all sized from the cover itself */
+.pg--cover { container-type: size; padding: 5% 6%; gap: 0; }
+.cover__snap { position: relative; display: block; padding: 2.6cqw; background: var(--white); border-radius: var(--img-radius); box-shadow: 0 8px 20px rgba(23, 35, 74, .2); transform: rotate(-2deg); }
+.cover__snap::before { content: ""; position: absolute; top: -2.6cqw; left: 50%; width: 22cqw; height: 6cqw; margin-left: -11cqw; background: rgba(249, 168, 196, .7); transform: rotate(3deg); z-index: 1; }
+.pg--cover .cover__photo { display: block; width: min(80cqw, 55cqh); max-height: none; height: auto; margin: 0; box-shadow: none; object-position: center; }
+.pg--cover .cover__title { margin-top: 4.5cqh; max-width: 13em; font-size: min(7.4cqw, 5.4cqh); line-height: 1.2; text-wrap: balance; }
+.pg--cover .cover__years { margin-top: 1.4cqh; font-size: min(4.6cqw, 3.4cqh); }
+.pg--cover .cover__scroll { margin-top: 2cqh; font-size: min(5cqw, 3.7cqh); }
