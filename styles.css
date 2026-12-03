@@ -526,3 +526,33 @@ img.shot, img.split__img, video.split__img, video.split__video, video.ai-video, 
 .pg--cover .cover__title { margin-top: 4.5cqh; max-width: 13em; font-size: min(7.4cqw, 5.4cqh); line-height: 1.2; text-wrap: balance; }
 .pg--cover .cover__years { margin-top: 1.4cqh; font-size: min(4.6cqw, 3.4cqh); }
 .pg--cover .cover__scroll { margin-top: 2cqh; font-size: min(5cqw, 3.7cqh); }
+
+/* ===== Phone navbar: logo on the left, menu button on the right ===== */
+.nav__burger { display: none; }
+@media (max-width: 600px) {
+  .nav.has-burger .nav__inner { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 0 20px; }
+  .has-burger .nav__logo { order: 1; }
+  .has-burger .nav__burger { order: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .nav__burger span { display: block; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  .menu-open .nav__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-open .nav__burger span:nth-child(2) { opacity: 0; }
+  .menu-open .nav__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* opened, the pill grows into a card with the links stacked inside it */
+  .nav.has-burger .nav__inner { flex-wrap: wrap; height: auto; min-height: 48px; }
+  .has-burger.nav.menu-open { border-radius: 24px; box-shadow: 0 18px 30px rgba(23, 35, 74, .25); max-height: calc(100dvh - 28px); overflow-y: auto; }
+  .has-burger .nav__side { display: none; order: 3; flex: 0 0 100%; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .has-burger.menu-open .nav__side { display: flex; }
+  .has-burger .nav__side--left { border-top: 1px solid rgba(58, 89, 169, .18); padding-top: 8px; }
+  .has-burger .nav__side--right { order: 4; padding: 2px 0 12px; }
+  .has-burger .nav__side .nav__link { min-height: 36px; padding: 0 16px; }
+
+  /* Experience stays folded until tapped; its case studies then open inside the card */
+  .has-burger .dropdown { display: flex; flex-direction: column; align-items: center; }
+  .has-burger .dropdown__toggle svg { display: inline; }
+  .has-burger .dropdown__menu { display: none; position: static; min-width: 240px; margin-bottom: 4px; padding: 4px; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-radius: 14px; background: var(--blue-soft); }
+  .has-burger .dropdown.open .dropdown__menu { display: block; }
+  .has-burger .dropdown__menu a { padding: 6px 16px; font-weight: 400; }
+}
+/* the top row stays 48px whether the menu is open or closed, so the logo doesn't jump */
+@media (max-width: 600px) { .has-burger .nav__logo { margin-block: 8px; line-height: 0; } .has-burger .nav__logo img { width: auto; height: 32px; } .has-burger .nav__burger { margin-block: 4px; } }

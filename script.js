@@ -10,8 +10,9 @@ toggle.addEventListener("click", (e) => {
   e.stopPropagation();
   setOpen(!dropdown.classList.contains("open"));
 });
-dropdown.addEventListener("mouseenter", () => setOpen(true));
-dropdown.addEventListener("mouseleave", () => setOpen(false));
+// hover is for a real mouse only: a finger tap also "enters", which would open and instantly close the menu
+dropdown.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !dropdown.closest(".menu-open")) setOpen(true); });
+dropdown.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !dropdown.closest(".menu-open")) setOpen(false); });
 document.addEventListener("click", () => setOpen(false));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 
@@ -356,7 +357,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
     const y = Math.max(0, scrollY);
     const delta = y - last;
     const set = (hidden) => { nav.classList.toggle("is-hidden", hidden); document.documentElement.classList.toggle("nav-hidden", hidden); };
-    if (y < 80 || nav.matches(":focus-within") || nav.querySelector(".dropdown.open")) set(false);
+    if (y < 80 || nav.matches(":focus-within") || nav.querySelector(".dropdown.open") || nav.classList.contains("menu-open")) set(false);
     else if (delta > 6) set(true);
     else if (delta < -6) set(false);
     if (Math.abs(delta) > 6 || y < 80) last = y;
@@ -944,4 +945,25 @@ document.querySelectorAll("video[data-speed]").forEach((video) => {
     box.showModal();
   }));
   box.addEventListener("click", (e) => { if (e.target === box) box.close(); });   // click outside the picture
+})();
+
+/* ===== Phone navbar: logo + menu button, links in a panel underneath ===== */
+(() => {
+  const nav = document.querySelector(".nav");
+  const inner = nav && nav.querySelector(".nav__inner");
+  if (!inner) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "nav__burger";
+  btn.setAttribute("aria-label", "Menu");
+  btn.innerHTML = "<span></span><span></span><span></span>";
+  const set = (open) => { nav.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", String(open)); if (!open) setOpen(false); };
+  set(false);
+  inner.prepend(btn);                       // first in the tab order, so the links follow it
+  nav.classList.add("has-burger");          // without script the links simply stay in the bar
+  btn.addEventListener("click", (e) => { e.stopPropagation(); set(!nav.classList.contains("menu-open")); });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("menu-open")) { set(false); btn.focus(); } });
+  matchMedia("(max-width: 600px)").addEventListener("change", () => set(false));
 })();
