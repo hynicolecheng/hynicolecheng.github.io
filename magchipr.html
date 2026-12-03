@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
-  <link rel="stylesheet" href="casestudy.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=98">
+  <link rel="stylesheet" href="casestudy.css?v=85">
 </head>
 <body class="cs">
 
@@ -22,9 +22,9 @@
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="dropdown__menu" id="exp-menu">
-            <li><a href="magchipr.html">magic lifescience</a></li>
+            <li><a href="magchipr.html">MagChipR Platform</a></li>
             <li><a href="coolclimate.html">coolclimate calculator</a></li>
-            <li><a href="index.html#cookup-hookup">cookup hookup</a></li>
+            <li><a href="magicgui.html">MagIC GUI</a></li>
           </ul>
         </li>
         <li><a class="nav__link" href="index.html#for-fun">For Fun</a></li>
@@ -35,7 +35,7 @@
       </a>
 
       <ul class="nav__side nav__side--right">
-        <li><a class="nav__link" href="index.html#resume">Resume</a></li>
+        <li><a class="nav__link" href="Nicole_Cheng_UX_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -44,18 +44,10 @@
   <main>
 
     <!-- TITLE + ROLE -->
-    <section class="cs-title">
-      <img class="cs-hero" src="images/magchipr/hero.png" alt="The MagChipR device with its touchscreen home screen showing hexagon buttons">
+    <section class="cs-title cs-title--nohero">
       <div class="wrap">
         <h1 class="cs-title__h1">MagChipR Device &amp; Workflow</h1>
-        <ul class="pills pills--light">
-          <li>Lead UX Design</li>
-          <li>AI Tools</li>
-          <li>Point of Care Interface</li>
-          <li>Double Diamond</li>
-          <li>Team Size: 13</li>
-          <li>June 2025 - Present</li>
-        </ul>
+        <p class="cs-summary">Magic Lifescience is a medical diagnostics company designing the MagChipR™ Platform, an automated point of care diagnostic platform that provides rapid antibiotic resistance and pathogen results at a lower cost.</p>
         <div class="role">
           <h2 class="role__label">My Role</h2>
           <p>As lead UX Designer and Researcher at MagIC Lifescience, my main objective is to ensure our diagnostic device is simple and easy to use (CLIA waived). Deliverables included the following:</p>
@@ -69,10 +61,20 @@
 
     <!-- INTRO -->
     <section class="cs-section">
-      <div class="wrap wrap--narrow">
-        <h2 class="cs-h2">A Point-of-Care Device <span class="accent">needs</span> to be intuitive, by law</h2>
-        <p class="lead">Magic Lifescience is a medical diagnostics company designing the MagChipR™ Platform, a point of care diagnostic platform that provides rapid antibiotic resistance and pathogen results at a lower cost. In the United States, to release such a device means adhering to strict FDA guidelines, specifically gaining the CLIA waived status.</p>
-        <p class="lead">In other words, the device's workflow must be so intuitive that <mark>non-technical users across diverse age groups and technical literacy levels can complete critical specimen workflows without any training.</mark> Failure to achieve this standard means we fail to release a PoC device that could help millions. My role as lead UX designer and researcher is to ensure we achieve CLIA waived status with our user-facing interface, instructions-for-use, and workflow, as well as any usability testing necessary.</p>
+      <div class="wrap">
+        <div class="split split--text-first split--device">
+          <div class="split__body">
+            <h2 class="cs-h2">A Point-of-Care Device <span class="accent">needs</span> to be intuitive, by law</h2>
+            <p class="lead">In the United States, to release such a device means adhering to strict FDA guidelines, specifically gaining the CLIA waived status.</p>
+            <p class="lead">In other words, the device's workflow must be so intuitive that <mark>non-technical users across diverse age groups and technical literacy levels can complete critical specimen workflows without any training.</mark> Failure to achieve this standard means we fail to release a PoC device that could help millions. My role as lead UX designer and researcher is to ensure we achieve CLIA waived status with our user-facing interface, instructions-for-use, and workflow, as well as any usability testing necessary.</p>
+          </div>
+          <div class="figs">
+            <figure class="fig device-fig">
+              <img class="split__img device" src="images/magchipr/device.webp" width="1366" height="755" alt="The MagChipR device with its touchscreen home screen showing hexagon buttons">
+              <figcaption>The MagChipR Platform</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -289,6 +291,13 @@
         </ol>
       </div>
     </section>
+
+    <!-- NEXT CASE STUDY -->
+    <nav class="next-case" aria-label="Next case study">
+      <div class="wrap">
+        <a class="next-case__link" href="coolclimate.html">Next case study: <span>coolclimate calculator</span> <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="footer" id="contact">
@@ -300,6 +309,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=72"></script>
 </body>
 </html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MagIC GUI · Nicole Cheng</title>
+  <meta name="description" content="Lean UX design and development of MagIC Lifescience's HMI software for R&amp;D experiments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=98">
+  <link rel="stylesheet" href="casestudy.css?v=85">
+</head>
+<body class="cs">
+
+  <header class="nav">
+    <nav class="nav__inner" aria-label="Main">
+      <ul class="nav__side nav__side--left">
+        <li class="dropdown">
+          <button class="nav__link dropdown__toggle" aria-expanded="false" aria-controls="exp-menu">
+            Experience
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown__menu" id="exp-menu">
+            <li><a href="magchipr.html">MagChipR Platform</a></li>
+            <li><a href="coolclimate.html">coolclimate calculator</a></li>
+            <li><a href="magicgui.html">MagIC GUI</a></li>
+          </ul>
+        </li>
+        <li><a class="nav__link" href="index.html#for-fun">For Fun</a></li>
+      </ul>
+
+      <a class="nav__logo" href="index.html" aria-label="Nicole Cheng, home">
+        <img src="images/logo.png" alt="" width="86" height="60">
+      </a>
+
+      <ul class="nav__side nav__side--right">
+        <li><a class="nav__link" href="Nicole_Cheng_UX_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TITLE + ROLE (hero sits inside the blue band) -->
+    <section class="cs-title">
+      <img class="cs-hero cs-hero--logo" src="images/magicgui/hero.png" alt="MagIC Lifescience logo">
+      <div class="wrap">
+        <h1 class="cs-title__h1">MagIC GUI</h1>
+        <p class="cs-summary">An HMI software that allows scientists to perform various R&amp;D experiments with live temperature &amp; chip reading, live data monitoring, and data analysis for MagIC Lifescience's complex core GMR technology.</p>
+        <div class="role-grid">
+          <div class="role">
+            <h2 class="role__label">My Role</h2>
+            <p><strong>Primary UX designer and Software Engineer</strong></p>
+            <p>I led iterative development using the Lean UX process to create an intuitive HMI software for ongoing R&amp;D experiment needs.</p>
+          </div>
+          <div class="role">
+            <h2 class="role__label">Impact</h2>
+            <ul>
+              <li>Interviewed 5 users for feedback for 2 rounds of user tests.</li>
+              <li>Designed and implemented software to reduce over 10 friction points during experiments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND & BUSINESS PROBLEM -->
+    <section class="cs-section" id="background">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2">Background &amp; Business Problem</h2>
+        <p class="lead">Magic Lifescience is a medical diagnostics company designing the MagChipR™ Platform, a point of care diagnostic platform that provides rapid antibiotic resistance and pathogen results at a lower cost.</p>
+        <p>Currently in its 'Development' phase in the Waterfall Method, MagIC's lean team of 10 scientists and engineers needs rapid R&amp;D development to make progress on a heavily complex device system with many moving parts to prove that the platform meets user needs and meets requirements.</p>
+      </div>
+    </section>
+
+    <!-- DESIGN PROCESS: heading, then a sticky timeline that tracks scroll progress -->
+    <section class="cs-section cs-section--head" id="process">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Design Process: Lean UX in Fast-Paced Environments</h2>
+        <p><a class="skip" href="#iterate">Skip to Final Designs</a></p>
+      </div>
+    </section>
+
+    <nav class="timeline" id="timeline" aria-label="Design process progress" data-end="learnings">
+      <div class="timeline__bar" style="--n:4">
+        <a class="tl" href="#workflow" data-target="workflow">
+          <span class="tl__n">1</span><span class="tl__t">Think</span>
+          <span class="tl__sub">Understand basic interface needs under timeline constraints.</span>
+        </a>
+        <a class="tl" href="#mvp" data-target="mvp">
+          <span class="tl__n">2</span><span class="tl__t">Make</span>
+          <span class="tl__sub">MVP prototype design and development under initial assumptions</span>
+        </a>
+        <a class="tl" href="#feedback" data-target="feedback">
+          <span class="tl__n">3</span><span class="tl__t">Check</span>
+          <span class="tl__sub">Deploy to scientists for assay testing, monitor user pain points periodically</span>
+        </a>
+        <a class="tl" href="#iterate" data-target="iterate">
+          <span class="tl__n">4</span><span class="tl__t">Iterate</span>
+          <span class="tl__sub">Taking user feedback to design a more intuitive interface &amp; add new features as necessary</span>
+        </a>
+        <span class="timeline__line" aria-hidden="true"><i></i></span>
+      </div>
+    </nav>
+
+    <!-- ORGANIZING THE WORKFLOW -->
+    <section class="cs-section" id="workflow">
+      <div class="wrap">
+        <div class="split split--shot">
+          <figure class="fig annot">
+            <div class="annot__stage" role="img" aria-label="The old software with three problem areas boxed in red: manual entry of 64 boxes, engineering debug parameters on the home page, and extraneous features not used">
+              <div class="annot__img"><img src="images/magicgui/old-software.png" alt="" loading="lazy"></div>
+              <span class="annot__box annot__box--1"></span>
+              <span class="annot__box annot__box--2"></span>
+              <span class="annot__box annot__box--3"></span>
+              <span class="annot__label annot__label--1">Manual entry of 64 boxes</span>
+              <span class="annot__label annot__label--2">engineering debug params<br>on home page</span>
+              <span class="annot__label annot__label--3">extraneous features<br>not used</span>
+            </div>
+            <figcaption>Old software design</figcaption>
+          </figure>
+          <div class="split__body">
+            <h2 class="cs-h2 cs-h2--sm">Organizing the Workflow for Non-Technical Lab Users</h2>
+            <p>The interface would be used by scientists for experiments, requiring a simple, guided workflow. However, since this tool would also be used to collect data for trend analysis live data charting, the challenge was to collect all necessary information in the simplest way possible.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap wrap--narrow">
+        <blockquote class="quote">How might we design an interface that presents an intuitive guided experience for complex workflows, without compromising necessary user input for database management &amp; trend analysis?</blockquote>
+      </div>
+    </section>
+
+    <!-- MVP FIRST -->
+    <section class="cs-section" id="mvp">
+      <div class="wrap">
+        <div class="split split--text-first">
+          <div class="split__body">
+            <h2 class="cs-h2 cs-h2--sm">Minimum Viable Product First</h2>
+            <p>Following the Lean UX model, the priority was to release a MVP interface for R&amp;D experiments. Upon release, user feedback would be collected to iterate on the design.</p>
+            <p>I used the retired software to collect and prioritize the most important pain points.</p>
+          </div>
+          <div class="figs">
+            <img class="shot split__img" src="images/magicgui/requirements-table.png" alt="Requirements table listing features, functions and steps" loading="lazy">
+            <img class="shot split__img" src="images/magicgui/workflow-diagram.png" alt="Workflow diagram from quick test through temperature calibration to melt analysis" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER FEEDBACK -->
+    <section class="cs-section" id="feedback">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Getting User Feedback Post-Release</h2>
+        <p>Releasing the design and software was complete in a few weeks. I waited a month for users to work with the interface before interviewing them for feedback. As expected, new pain points arose.</p>
+        <div class="chain">
+          <p class="hmw__card hmw__card--blue">My hypothesis was that as long as the buttons were greyed out, the user would understand what the expected workflow was.</p>
+          <span class="chain__line" aria-hidden="true"><i></i></span>
+          <p class="hmw__card hmw__card--purple">My hypothesis was quickly proven wrong when I watched a user press buttons in a different order. This was likely due to lack of visual hierarchy and workflow guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITERATE -->
+    <section class="cs-section" id="iterate">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Iterate More</h2>
+        <p>After a few rounds of iteration, I was able to finalize the design and implementation. Some of the major changes included:</p>
+        <ul>
+          <li>Full UI redesign to improve workflow affordance</li>
+          <li>Button text changed and color-coded</li>
+          <li>Accessibility edits: color edits</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LEARNINGS -->
+    <section class="cs-section" id="learnings">
+      <div class="wrap wrap--narrow">
+        <h2 class="cs-h2 cs-h2--sm">Learnings</h2>
+        <p>This interface was one of my first major projects with a larger impact and usage, so although I made many assumptions and mistakes on the design, through the iterations, I was excited to be able to apply more of my theoretical UX principles knowledge and solidify them in practice.</p>
+      </div>
+    </section>
+
+    <!-- NEXT CASE STUDY -->
+    <nav class="next-case" aria-label="Next case study">
+      <div class="wrap">
+        <a class="next-case__link" href="magchipr.html">Next case study: <span>MagChipR Platform</span> <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner">
+      <h2 class="footer__title">Let’s work together</h2>
+      <p>Want to chat about design? Say hi!</p>
+      <a class="btn btn--light" href="index.html">Back to home</a>
+      <p class="footer__small">© Nicole Cheng</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=72"></script>
+</body>
+</html>
