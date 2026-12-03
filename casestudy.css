@@ -640,3 +640,24 @@ html:not(.nav-hidden) .paper__space { height: 90px; }                          /
 .cs main ol.nums > li { position: relative; counter-increment: nums; min-height: 26px; margin: 0; padding: 3px 0 0 40px; text-align: left; }
 .cs main ol.nums > li::before { content: counter(nums); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: var(--white); font: 400 var(--fs-body)/1 var(--font-display); }
 @media (max-width: 860px) { .cs main ol.nums { width: fit-content; max-width: 100%; margin-inline: auto; } }
+
+/* ===== Title section, wide screens: My Role and Impact stacked on the left, picture on the right ===== */
+.cs main .title-split--on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--row-gap); align-items: center; }
+.cs main .title-split--on .role-grid { grid-template-columns: 1fr; gap: 0; }
+.cs main .title-split .figs { min-width: 0; margin-top: var(--block-gap); }
+.cs main .title-split .device { display: block; width: 100%; height: auto; margin-inline: auto; }
+.cs main .title-split .device--logo { box-sizing: border-box; max-width: 380px; padding: 32px; background: var(--white); }   /* the logo's grey lettering needs a light backing */
+.cs main .title-split figcaption { color: rgba(255, 255, 255, .78); text-align: center; }
+.cs main .split.split--noart { display: block; }
+
+/* phone and tablet: the picture sits right under the page title */
+@media (max-width: 860px) {
+  .cs main .cs-title .title-art { width: 100%; margin: 0 auto var(--block-gap); }
+  .cs main .title-art .device { display: block; width: auto; height: auto; max-width: min(100%, 400px); margin-inline: auto; }
+  .cs main .title-art .device--logo { box-sizing: border-box; width: min(100%, 300px); padding: 22px; background: var(--white); }
+  .cs main .title-art .mockups { max-width: 520px; margin-inline: auto; }
+  .cs main .title-art figcaption { color: rgba(255, 255, 255, .78); text-align: center; }
+}
+
+/* MagIC logo sits straight on the blue, no card: shown in solid white so every part stays readable */
+.cs main .cs-title .device--logo { padding: 0; background: none; filter: brightness(0) invert(1); }

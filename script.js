@@ -967,3 +967,26 @@ document.querySelectorAll("video[data-speed]").forEach((video) => {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("menu-open")) { set(false); btn.focus(); } });
   matchMedia("(max-width: 600px)").addEventListener("change", () => set(false));
 })();
+
+/* ===== Case study title: the first section's picture moves up into it.
+   Wide screens: beside My Role + Impact. Phone and tablet: right under the page title. ===== */
+(() => {
+  const grid = document.querySelector(".cs-title .role-grid");
+  const split = document.querySelector(".cs-title + .cs-section .split");
+  const figs = split && split.querySelector(".figs");
+  const title = document.querySelector(".cs-title__h1");
+  if (!grid || !figs || !title) return;
+  figs.classList.add("title-art");
+  split.classList.add("split--noart");          // that section is text only from here on
+  const row = document.createElement("div");
+  row.className = "title-split";
+  grid.before(row);
+  row.append(grid);
+  const wide = matchMedia("(min-width: 861px)");
+  const place = () => {
+    if (wide.matches) row.append(figs); else title.after(figs);
+    row.classList.toggle("title-split--on", wide.matches);
+  };
+  place();
+  wide.addEventListener("change", place);
+})();
