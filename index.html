@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=101">
 </head>
 <body>
 
@@ -21,12 +21,12 @@
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="dropdown__menu" id="exp-menu">
-            <li><a href="magchipr.html">magic lifescience</a></li>
-            <li><a href="coolclimate.html">coolclimate calculator</a></li>
-            <li><a href="#cookup-hookup">cookup hookup</a></li>
+            <li><a href="magchipr.html">MagChipR Platform</a></li>
+            <li><a href="coolclimate.html">CoolClimate Calculator</a></li>
+            <li><a href="magicgui.html">MagIC GUI</a></li>
           </ul>
         </li>
-        <li><a class="nav__link" href="#for-fun">For Fun</a></li>
+        <li><a class="nav__link" href="forfun.html">For Fun</a></li>
       </ul>
 
       <a class="nav__logo" href="#top" aria-label="Nicole Cheng, home">
@@ -34,7 +34,7 @@
       </a>
 
       <ul class="nav__side nav__side--right">
-        <li><a class="nav__link" href="#resume">Resume</a></li>
+        <li><a class="nav__link" href="Nicole_Cheng_UX_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -43,25 +43,18 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero__inner">
-        <div class="hero__text">
-          <h1 class="hero__title">Hi! I'm Nicole Cheng</h1>
-          <div class="hero__copy">
-            <p><strong>Bad designs demand attention.</strong><br>
-              My goal is to make interfaces so seamless, they are invisible to the user.</p>
-            <p>I’m a <strong>UX Designer</strong> with a technical background, crafting full end-to-end designs!</p>
-            <p>I graduated at <strong>UC Berkeley</strong> with a bachelors in Computer Science and certification in Design.</p>
+      <div class="hero__stage">
+        <div class="wrap hero__inner">
+          <div class="hero__text">
+            <h1 class="hero__title">Hi! I'm Nicole Cheng</h1>
+            <div class="hero__copy">
+              <p><strong>Bad designs demand attention.</strong><br>
+                My goal is to make interfaces so seamless, they are invisible to the user.</p>
+              <p>I’m a <strong>UX Designer</strong> with a technical background, crafting full end-to-end designs!</p>
+              <p>I graduated at <strong>UC Berkeley</strong> with a bachelors in Computer Science and certification in Design.</p>
+            </div>
           </div>
         </div>
-
-        <aside class="sheet" id="sticker-sheet" aria-label="Sticker sheet">
-          <div class="sheet__head">
-            <h2 class="sheet__title">sticker sheet</h2>
-            <button class="sheet__clear" id="sticker-clear" type="button" hidden>peel all off</button>
-          </div>
-          <div class="sheet__grid" id="sticker-grid"></div>
-          <p class="sheet__hint">drag a sticker anywhere on the page. double-click to un-stick.</p>
-        </aside>
       </div>
     </section>
 
@@ -73,37 +66,52 @@
         </div>
 
         <article class="case" id="magic-lifescience">
-          <a class="case__media" href="magchipr.html" aria-label="magic lifescience case study">
-            <img src="images/magic-lifescience.png" alt="magic lifescience device and interface" loading="lazy">
+          <a class="case__media" href="magchipr.html" aria-label="MagChipR Platform case study">
+            <img src="images/magic-lifescience.png" alt="MagChipR device and interface" loading="lazy">
           </a>
           <div class="case__body">
             <span class="case__num">01</span>
-            <h3 class="case__title">magic lifescience</h3>
-            <p class="case__desc">Formative Study, Usability Testing, UX/UI Design</p>
+            <h3 class="case__title">MagChipR Platform</h3>
+            <ul class="case__tags"><li data-label="Timeline">June 2025 – Present</li><li data-label="Role">Lead UX Design</li><li data-label="Team">13 people</li><li data-label="Focus">Point of Care Interface</li><li data-label="Process">Double Diamond, AI Tools</li></ul>
           </div>
         </article>
 
         <article class="case case--flip" id="coolclimate">
-          <a class="case__media case__media--duo" href="coolclimate.html" aria-label="coolclimate calculator case study">
-            <img src="images/coolclimate.png" alt="coolclimate calculator screens" loading="lazy">
+          <a class="case__media case__media--duo" href="coolclimate.html" aria-label="CoolClimate Calculator case study">
+            <img src="images/coolclimate.png" alt="CoolClimate Calculator screens" loading="lazy">
           </a>
           <div class="case__body">
             <span class="case__num">02</span>
-            <h3 class="case__title">coolclimate calculator</h3>
-            <p class="case__desc">UI/UX design</p>
+            <h3 class="case__title">CoolClimate Calculator</h3>
+            <ul class="case__tags"><li data-label="Timeline">Jul – Sept 2025</li><li data-label="Role">UX/UI Design, Research Position</li><li data-label="Team">5 people</li><li data-label="Focus">Web Tool Re-Design</li><li data-label="Process">Lean UX</li></ul>
           </div>
         </article>
 
-        <article class="case" id="cookup-hookup">
-          <a class="case__media" href="#cookup-hookup" aria-label="cookup hookup case study">
-            <img src="images/cookup-hookup.png" alt="cookup hookup screens" loading="lazy">
+        <article class="case" id="magicgui">
+          <a class="case__media" href="magicgui.html" aria-label="MagIC GUI case study">
+            <img src="images/magicgui.png" alt="MagIC GUI interface control panel" loading="lazy">
           </a>
           <div class="case__body">
             <span class="case__num">03</span>
-            <h3 class="case__title">cookup hookup</h3>
-            <p class="case__desc">UI/UX Design, Design Process</p>
+            <h3 class="case__title">MagIC GUI</h3>
+            <ul class="case__tags"><li data-label="Timeline">Sept 2025 – Aug 2026</li><li data-label="Role">UX Designer &amp; Developer</li><li data-label="Team">1 person</li><li data-label="Focus">HMI Software Design</li><li data-label="Process">Lean UX</li></ul>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ABOUT: why the site looks like a scrapbook -->
+    <section class="about" aria-labelledby="about-title">
+      <div class="wrap about__inner">
+        <div class="about__text">
+          <h2 id="about-title" class="about__title">A little about me</h2>
+          <p>This website design is inspired by my love for scrapbooking! Scrapbooking not only lets me relive fun memories with my loved ones, but also challenges my creativity with what’s in front of me.</p>
+          <p>Similarly in UX design, I love being faced with a good design challenge that makes me think, creating an experience that never makes the user go, “Ugh, I can’t deal with this anymore”.</p>
+          <a class="btn" href="forfun.html">See my scrapbooks</a>
+        </div>
+        <figure class="snap about__photo" style="--tilt:2deg">
+          <img src="images/forfun/nicole-cath.webp" width="1400" height="1361" alt="One of my scrapbook spreads, lettered Nicole and Cath, with instant photos and stickers" loading="lazy">
+        </figure>
       </div>
     </section>
   </main>
@@ -112,13 +120,13 @@
     <div class="wrap footer__inner">
       <h2 class="footer__title">Let’s work together</h2>
       <p>Want to chat about design? Say hi!</p>
-      <a class="btn btn--light" href="mailto:">Get in touch</a>
-      <p class="footer__small" id="for-fun"><span id="resume"></span>© Nicole Cheng</p>
+      <a class="btn btn--light" href="mailto:hy.nicolecheng@gmail.com">Get in touch</a>
+      <p class="footer__small"><span id="resume"></span>© Nicole Cheng</p>
     </div>
   </footer>
 
   <div class="sticker-layer" id="sticker-layer"></div>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=77"></script>
 </body>
 </html>

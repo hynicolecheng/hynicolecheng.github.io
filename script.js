@@ -378,6 +378,45 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
 
   const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY;
 
+  // Once the in-page bar scrolls away, a torn sheet of paper hangs from the top of the screen with the same progress
+  const paper = document.createElement("nav");
+  paper.className = "paper";
+  paper.setAttribute("aria-label", "Design process progress, pinned");
+  paper.innerHTML = '<span class="paper__fibre" aria-hidden="true"></span><div class="paper__sheet"><div class="paper__space"></div><div class="paper__bar"></div></div>';
+  const sheet = paper.querySelector(".paper__sheet");
+  const fibre = paper.querySelector(".paper__fibre");
+  const pbar = paper.querySelector(".paper__bar");
+  pbar.style.setProperty("--n", n);
+  const copies = segs.map((seg) => {
+    const copy = seg.cloneNode(true);
+    copy.querySelector(".tl__sub")?.remove();
+    pbar.appendChild(copy);
+    return copy;
+  });
+  pbar.insertAdjacentHTML("beforeend", '<span class="timeline__line" aria-hidden="true"><i></i></span>');
+  document.body.appendChild(paper);
+
+  // ragged bottom edge: a fixed pseudo-random sequence, so the tear keeps its shape between visits and resizes
+  function tear(seed, depth) {
+    let x = 0, r = seed;
+    const rand = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    const width = Math.max(innerWidth, 320);
+    const points = [];
+    while (x < width) {
+      const bite = rand() < 0.08 ? depth * 1.5 : depth;            // now and then a deeper nick
+      points.push(`${x.toFixed(1)}px calc(100% - ${(rand() * bite).toFixed(1)}px)`);
+      x += 4 + rand() * 11;
+    }
+    points.push(`100% calc(100% - ${(depth / 2).toFixed(1)}px)`);
+    return `polygon(0 0, ${points.join(", ")}, 100% 0)`.replace("polygon(0 0, ", "polygon(0 0, 0 100%, ");
+  }
+  function rip() {
+    sheet.style.clipPath = tear(7919, 11);
+    fibre.style.clipPath = tear(104729, 9);
+  }
+  rip();
+  addEventListener("resize", rip);
+
   function update() {
     ticking = false;
     const starts = ids.map(top);
@@ -390,14 +429,16 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
       total = (active + local) / n;
     }
     bar.style.setProperty("--p", (total * 100).toFixed(2) + "%");
-    segs.forEach((el, i) => {
+    pbar.style.setProperty("--p", (total * 100).toFixed(2) + "%");
+    [...segs, ...copies].forEach((el, j) => {
+      const i = j % n;
       el.classList.toggle("is-active", i === active);
       el.classList.toggle("is-done", i < active || total === 1);
       if (i === active) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
     });
-    // compact once it is pinned to the top of the screen
-    const stickyTop = parseFloat(getComputedStyle(tl).top) || 0;
-    tl.classList.toggle("is-stuck", tl.getBoundingClientRect().top <= stickyTop + 1 && scrollY > 0);
+    // hang the paper once the in-page steps have scrolled away; put it away again at the footer
+    const main = document.querySelector("main").getBoundingClientRect();
+    paper.classList.toggle("is-shown", tl.getBoundingClientRect().bottom <= 80 && main.bottom > 200);
   }
 
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
@@ -509,4 +550,397 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(fa
   addEventListener("resize", request);
   addEventListener("load", request);
   update();
+})();
+
+/* ===== Binder: the hero is a pinned stage. A closed 3-ring binder sits beside the intro; scrolling or dragging opens it
+   (it slides to the centre, the intro moves above it) and then turns one case study per page. ===== */
+(() => {
+  const hero = document.querySelector(".hero");
+  const work = document.querySelector(".work");
+  if (!hero || !work) return;
+  const stageEl = hero.querySelector(".hero__stage");
+  const textEl = hero.querySelector(".hero__text");
+  const titleEl = hero.querySelector(".hero__title");
+  const copyEl = hero.querySelector(".hero__copy");
+  const articles = [...work.querySelectorAll(".case")];
+  if (!stageEl || !articles.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const data = articles.map((a) => ({
+    id: a.id,
+    num: a.querySelector(".case__num").textContent.trim(),
+    title: a.querySelector(".case__title").textContent.trim(),
+    tags: [...a.querySelectorAll(".case__tags li")].map((li) => [li.dataset.label, li.textContent.trim()]),
+    href: a.querySelector(".case__media").getAttribute("href"),
+    img: a.querySelector(".case__media img").getAttribute("src"),
+    alt: a.querySelector(".case__media img").getAttribute("alt"),
+  }));
+  const N = data.length;            // case studies
+  const F = N + 1;                  // page turns: open the cover, then one per case study
+  const PER = 0.8;                  // viewport heights of scrolling per turn
+  const STICKERS = ["flower", "bunny", "dog", "hat", "alpaca", "girl", "sparkles"];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const invEase = (t) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (ease(m) < t) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const stk = (name, css) => `<img class="pg__sticker" style="${css}" src="images/stickers/${name}.png" alt="">`;
+  const openT = (p) => ease(clamp((clamp(p) - 0.12) / 0.76));   // the cover's own turn, with a rest at each end
+
+  const tagLine = (d) => `<dl class="pg__tags">${d.tags.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+
+  /* ---- pages ---- */
+  const coverPage = () => `
+    <div class="pg pg--cover">
+      <img class="cover__photo" src="images/nicole.jpg" alt="Portrait of Nicole Cheng smiling, wearing round glasses and a navy blazer">
+      <h2 class="cover__title">flip through my scrapbook of case studies!</h2>
+      <p class="cover__years">2024–2026</p>
+      <p class="cover__scroll">scroll me!</p>
+    </div>`;
+  const textPage = (d, i) => `
+    <div class="pg pg--r">
+      <h3 class="pg__title"><a href="${d.href}">${esc(d.title)}</a></h3>
+      ${tagLine(d)}
+      ${stk(STICKERS[(i * 2 + 1) % STICKERS.length], `right:7%;bottom:10%;transform:rotate(${i % 2 ? 8 : -7}deg)`)}
+    </div>`;
+  const mediaPage = (d, i) => `
+    <div class="pg pg--l">
+      <a class="pg__photo" href="${d.href}" aria-label="${esc(d.title)} case study">
+        <img src="${d.img}" alt="${esc(d.alt)}">
+        <span class="pg__tape pg__tape--l"></span><span class="pg__tape pg__tape--r"></span>
+        <span class="pg__click">click me!</span>
+      </a>
+      ${stk(STICKERS[(i * 2) % STICKERS.length], `left:5%;bottom:3%;transform:rotate(${i % 2 ? -9 : 7}deg);width:15%`)}
+    </div>`;
+  // phone: the left-hand page is off screen, so the photo moves onto the right-hand page with the text
+  const comboPage = (d, i) => `
+    <div class="pg pg--r pg--combo">
+      <a class="pg__photo" href="${d.href}" aria-label="${esc(d.title)} case study">
+        <img src="${d.img}" alt="${esc(d.alt)}">
+        <span class="pg__tape pg__tape--l"></span><span class="pg__tape pg__tape--r"></span>
+        <span class="pg__click">click me!</span>
+      </a>
+      <div class="combo__text">
+        <h3 class="pg__title"><a href="${d.href}">${esc(d.title)}</a></h3>
+        ${tagLine(d)}
+      </div>
+      ${stk(STICKERS[(i * 2 + 1) % STICKERS.length], `right:6%;bottom:3%;transform:rotate(${i % 2 ? 8 : -7}deg);width:17%`)}
+    </div>`;
+  const blankLeft = () => '<div class="pg pg--l"></div>';
+  const endLeft = () => `
+    <div class="pg pg--l pg--end">
+      ${stk("flower", "left:8%;top:9%;transform:rotate(-10deg);width:22%")}
+      ${stk("hat", "right:12%;top:14%;transform:rotate(8deg);width:28%")}
+      ${stk("sparkles", "left:30%;bottom:9%;transform:rotate(4deg);width:20%")}
+      <h3>more to come soon...</h3>
+    </div>`;
+  const endRight = () => `
+    <div class="pg pg--r pg--end">
+      <h3>let's connect</h3>
+      <a class="pg__btn" href="Nicole_Cheng_UX_Resume.pdf" download>Download resume</a>
+      <p><a class="pg__link" href="mailto:hy.nicolecheng@gmail.com">hy.nicolecheng@gmail.com</a></p>
+      <p><a class="pg__link" href="https://www.linkedin.com/in/hynicolecheng/" target="_blank" rel="noopener">linkedin.com/in/hynicolecheng</a></p>
+      ${stk("girl", "right:6%;bottom:3%;transform:rotate(6deg);width:13%")}
+    </div>`;
+  const ring = (n) => `<span class="spread__ring" style="top:calc(${[18, 50, 82][n]}% - 7px)"><svg viewBox="0 0 64 14"><defs><linearGradient id="rg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#cfd2da"/><stop offset=".6" stop-color="#8f939e"/><stop offset="1" stop-color="#e6e8ee"/></linearGradient></defs><rect x="1" y="1" width="62" height="12" rx="6" fill="url(#rg${n})"/></svg></span>`;
+
+  /* ---- scatter the stickers: a new random spot each visit, never on top of anything ---- */
+  const SEED = Math.floor(Math.random() * 1e9);
+  const random = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // layout position (offsets ignore the 3D page turns and tilts)
+  const at = (el) => { let x = 0, y = 0; for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+
+  function scatter(spread) {
+    spread.querySelectorAll(".pg").forEach((page, n) => {
+      const stickers = [...page.querySelectorAll(".pg__sticker")];
+      if (!stickers.length) return;
+      const rnd = random(SEED + n * 7919);
+      const o = at(page), W = page.clientWidth, H = page.clientHeight;
+      const taken = [...page.querySelectorAll("*")]
+        .filter((el) => el instanceof HTMLElement && !el.classList.contains("pg__sticker") && el.offsetWidth)
+        .map((el) => { const q = at(el); return { l: q.x - o.x, t: q.y - o.y, r: q.x - o.x + el.offsetWidth, b: q.y - o.y + el.offsetHeight }; });
+      const edge = 14, spine = 44, gap = 16;                  // keep off the page edges, the rings and the content
+      const minX = page.classList.contains("pg--r") ? spine : edge;
+      const maxX = W - (page.classList.contains("pg--l") ? spine : edge);
+      stickers.forEach((img) => {
+        img.style.right = img.style.bottom = "auto";
+        img.style.width = img.dataset.w || (img.dataset.w = img.style.width || "24%");
+        const ratio = img.naturalHeight / img.naturalWidth || 1;
+        let w = img.offsetWidth, spot = null;
+        for (let shrink = 0; shrink < 5 && !spot; shrink++, w *= 0.84) {
+          const h = w * ratio;
+          for (let i = 0; i < 300 && !spot; i++) {
+            const x = minX + rnd() * (maxX - minX - w), y = edge + rnd() * (H - 2 * edge - h);
+            const clear = x >= minX && y >= edge && taken.every((k) => x > k.r + gap || x + w < k.l - gap || y > k.b + gap || y + h < k.t - gap);
+            if (clear) spot = { x, y, w, h };
+          }
+        }
+        img.style.visibility = spot ? "visible" : "hidden";   // no free room: leave it off rather than cover something
+        if (!spot) return;
+        Object.assign(img.style, { left: spot.x + "px", top: spot.y + "px", width: spot.w + "px", transform: `rotate(${Math.round(rnd() * 28 - 14)}deg)` });
+        taken.push({ l: spot.x, t: spot.y, r: spot.x + spot.w, b: spot.y + spot.h });
+      });
+    });
+  }
+  // place once the pictures and fonts have their final sizes
+  function scatterWhenReady(spread) {
+    const pictures = [...spread.querySelectorAll("img")].map((img) => (img.complete ? null : new Promise((done) => { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); })));
+    Promise.all([document.fonts.ready, ...pictures]).then(() => { if (spread.isConnected) scatter(spread); });
+  }
+
+  /* ---- build ---- */
+  let spreadEl, leaves = [], boardL, countEl, metaEl, prevBtn, nextBtn, G = null;
+  let phone = false, compactText = false, built = "", lastP = 0, ticking = false, dragging = false, justDragged = false, drag = null;
+
+  function build() {
+    const vw = innerWidth, vh = innerHeight;
+    phone = vw < 760;
+    textEl.style.transform = ""; copyEl.style.opacity = ""; textEl.style.width = ""; textEl.style.marginLeft = "";   // measure the intro where it naturally sits
+    const sr = stageEl.getBoundingClientRect();
+    const wr = stageEl.querySelector(".hero__inner").getBoundingClientRect();
+    const rgT = document.createRange(); rgT.selectNodeContents(titleEl);
+    const navH = 84;
+    const measure = () => { const tr = textEl.getBoundingClientRect(); return { L0: tr.left - sr.left, T0: tr.top - sr.top, Ht: tr.height, Wt: tr.width }; };
+
+    let m = measure(), pw, ph, sc, coverW, sideBySide, f, titleBox, Hopen;
+    compactText = phone;
+    for (let pass = 0; pass < 2; pass++) {
+      titleBox = rgT.getBoundingClientRect();
+      if (phone) { f = 0.8; Hopen = titleBox.height * f; ph = Math.round(clamp(vh - (navH + Hopen + 14) - 72, 300, 640)); pw = vw - 30; }
+      else {
+        f = 0.74; Hopen = m.Ht * f;
+        let room = vh - (navH + 2 + Hopen + 24) - 76;
+        compactText = room < 380;                                      // short screens: only the name stays above the book
+        if (compactText) { f = 0.8; Hopen = titleBox.height * f; room = vh - (navH + 2 + Hopen + 14) - 76; }
+        ph = Math.round(clamp(room, 300, 560)); pw = Math.round(Math.min(ph * 0.84, (vw - 120) / 2));
+      }
+      // side by side when the book fits beside the intro (the intro narrows to make room); otherwise below it, as wide as the book
+      const textW = clamp(wr.width * 0.5, 300, 470);
+      const availR = wr.width - textW - 56;
+      sideBySide = !phone && Math.min(pw * 0.95, availR) >= 230;
+      if (sideBySide) {
+        textEl.style.width = textW + "px"; textEl.style.marginLeft = "";
+        coverW = Math.min(pw * 0.95, availR); sc = coverW / pw;
+      } else {
+        coverW = Math.min(wr.width, 420, pw);
+        let tw = Math.max(coverW, 260);
+        textEl.style.width = tw + "px"; textEl.style.marginLeft = vw / 2 - tw / 2 - wr.left + "px";
+        m = measure();
+        sc = clamp(Math.min(coverW / pw, (vh - (m.T0 + m.Ht) - 16 - 40) / ph), 0.5, 1);
+        coverW = pw * sc;
+        tw = Math.max(coverW, 260);
+        textEl.style.width = tw + "px"; textEl.style.marginLeft = vw / 2 - tw / 2 - wr.left + "px";
+      }
+      m = measure();
+    }
+    let open, closed, text;
+    open = { x: phone ? 18 : vw / 2, y: navH + 2 + Hopen + (compactText ? 14 : 24) + ph / 2, s: 1 };
+    // when the intro is centred, the whole block is what gets centred; otherwise (name only) centre on the name itself
+    const centred = getComputedStyle(textEl).textAlign === "center";
+    text = { f, tx: ((vw - (compactText && !centred ? titleBox.width : m.Wt) * f) / 2) - m.L0, ty: navH + 2 - m.T0 };
+    if (!sideBySide) {                                   // make sure the whole closed book stays on screen
+      const room = vh - 24 - (m.T0 + m.Ht + 16);
+      if (ph * sc > room) { sc = clamp(room / ph, 0.4, sc); coverW = pw * sc; }
+    }
+    closed = sideBySide
+      ? { x: wr.right - coverW, y: m.T0 + m.Ht / 2, s: sc }
+      : { x: vw / 2 - coverW / 2, y: m.T0 + m.Ht + 16 + (ph * sc) / 2, s: sc };
+    G = { vw, vh, open, closed, text, pw, ph, cx0: vw / 2, cy0: vh / 2 + 24 };
+    built = [vw, vh, phone].join("|");
+
+    hero.style.height = Math.round(vh * (1 + F * PER)) + "px";
+    stageEl.classList.add("book");
+    stageEl.querySelectorAll(".spread, .book__meta").forEach((e) => e.remove());
+
+    const faces = (f, b, cls = "") => `<div class="leaf__face leaf__front">${f}</div><div class="leaf__face leaf__back">${b}</div>`;
+    let html = '<div class="board board--l"></div><div class="board board--r"></div>';
+    html += `<div class="base base--right">${endRight()}</div>`;
+    // leaf 0 is the cover (its back is the first left-hand page); leaf k+1 carries case study k
+    html += `<div class="leaf leaf--cover" data-k="0">${faces(coverPage(), phone ? blankLeft() : mediaPage(data[0], 0))}</div>`;
+    data.forEach((d, k) => {
+      const back = phone ? blankLeft() : k + 1 < N ? mediaPage(data[k + 1], k + 1) : endLeft();
+      html += `<div class="leaf" data-k="${k + 1}">${faces(phone ? comboPage(d, k) : textPage(d, k), back)}</div>`;
+    });
+    html += '<span class="spread__spine"></span>';
+    const wrap = document.createElement("div");
+    wrap.className = "spread";
+    wrap.style.cssText = `--pw:${pw}px;--ph:${ph}px`;
+    wrap.innerHTML = html;
+    stageEl.appendChild(wrap);
+    scatterWhenReady(wrap);
+    const meta = document.createElement("div");
+    meta.className = "book__meta";
+    meta.innerHTML = '<button type="button" aria-label="Previous page">‹</button><span class="book__count"></span><button type="button" aria-label="Next page">›</button>';
+    stageEl.appendChild(meta);
+
+    spreadEl = wrap;
+    leaves = [...wrap.querySelectorAll(".leaf")].map((el) => ({ el, front: el.children[0], back: el.children[1] }));
+    boardL = wrap.querySelector(".board--l");
+    metaEl = meta; countEl = meta.querySelector(".book__count");
+    [prevBtn, nextBtn] = meta.querySelectorAll("button");
+    prevBtn.addEventListener("click", () => tweenTo(Math.max(0, Math.round(lastP) - 1)));
+    nextBtn.addEventListener("click", () => tweenTo(Math.min(F, Math.round(lastP) + 1)));
+    wrap.addEventListener("pointerdown", onDown);
+    stageEl.addEventListener("click", (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+    hero.classList.add("hero--book");
+    work.classList.add("work--book");
+    render(progress());
+  }
+
+  /* ---- scroll -> progress -> pose ---- */
+  const heroTop = () => hero.getBoundingClientRect().top + scrollY;
+  const scrollable = () => G.vh * F * PER;
+  const progress = () => clamp((clamp((scrollY - heroTop()) / scrollable()) - 0.04) / 0.92) * F;
+  const scrollForP = (p) => heroTop() + (0.04 + (0.92 * p) / F) * scrollable();
+
+  function render(p) {
+    lastP = p;
+    const tt = openT(p);
+    const { open, closed, text, cx0, cy0 } = G;
+    spreadEl.style.transform = `translate(${lerp(closed.x, open.x, tt) - cx0}px, ${lerp(closed.y, open.y, tt) - cy0}px) scale(${lerp(closed.s, open.s, tt)})`;
+    const fs = lerp(1, text.f, tt);
+    textEl.style.transform = `translate(${text.tx * tt}px, ${text.ty * tt}px) scale(${fs})`;
+    if (compactText) { copyEl.style.opacity = String(1 - clamp(tt * 2.4)); copyEl.style.pointerEvents = tt > 0.4 ? "none" : ""; }
+    boardL.style.opacity = String(clamp(tt * 2.5 - 0.8));
+    leaves.forEach((lf, k) => {
+      const raw = clamp(p - k);
+      const a = (k === 0 ? tt : ease(clamp((raw - 0.12) / 0.76))) * 180;
+      lf.el.style.transform = `rotateY(${-a}deg)`;
+      lf.el.style.zIndex = raw > 0 && raw < 1 ? 100 : raw >= 1 ? 10 + k : 10 + leaves.length - k;
+      const sh = (0.1 * Math.sin((a * Math.PI) / 180)).toFixed(3);
+      lf.front.style.setProperty("--sh", sh);
+      lf.back.style.setProperty("--sh", sh);
+    });
+    countEl.textContent = `${clamp(Math.round(p), 1, N)} / ${N}`;
+    metaEl.style.opacity = String(clamp((tt - 0.5) * 2));
+    metaEl.style.pointerEvents = tt > 0.6 ? "auto" : "none";
+    prevBtn.disabled = p < 0.5;
+    nextBtn.disabled = p > F - 0.5;
+  }
+  function update() { ticking = false; if (!dragging) render(progress()); }
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  /* ---- hand-turning: drag a page (or swipe on a phone); release to settle ---- */
+  function tweenTo(target) {
+    dragging = true;
+    const from = lastP, t0 = performance.now(), dur = 420;
+    (function step(now) {
+      const u = clamp((now - t0) / dur);
+      render(from + (target - from) * (1 - Math.pow(1 - u, 3)));
+      if (u < 1) return requestAnimationFrame(step);
+      scrollTo({ top: scrollForP(target), behavior: "instant" });   // scrolling carries on from the page you left on
+      dragging = false; stageEl.classList.remove("is-dragging");
+      render(target);
+    })(t0);
+  }
+  function onDown(e) {
+    if (e.button > 0 || !e.isPrimary || dragging) return;
+    const leafEl = e.target.closest(".leaf");
+    if (!leafEl) return;
+    const k = +leafEl.dataset.k;
+    const rect = spreadEl.getBoundingClientRect();
+    const half = rect.width / 2, cx = rect.left + half;
+    const t0 = k === 0 ? openT(lastP) : ease(clamp((clamp(lastP - k) - 0.12) / 0.76));
+    const useEdge = !phone && k >= 1;                                  // wide view: the page's edge follows the cursor
+    const edge0 = cx + half * Math.cos(t0 * Math.PI);
+    drag = { k, cx, half, useEdge, t0, off: e.clientX - edge0, x0: e.clientX, lastX: e.clientX, v: 0, moved: false, tt: t0, range: Math.max(280, G.pw * (k === 0 ? 1.1 : 0.8)) };
+    addEventListener("pointermove", onMove);
+    addEventListener("pointerup", onUp);
+    addEventListener("pointercancel", onUp);
+  }
+  function onMove(e) {
+    if (!drag) return;
+    drag.v = e.clientX - drag.lastX; drag.lastX = e.clientX;
+    if (!drag.moved) {
+      if (Math.abs(e.clientX - drag.x0) < 6) return;
+      drag.moved = true; dragging = true; stageEl.classList.add("is-dragging");
+    }
+    let tt;
+    if (drag.useEdge) tt = Math.acos(clamp((e.clientX - drag.off - drag.cx) / drag.half, -1, 1)) / Math.PI;
+    else tt = clamp(drag.t0 + (drag.x0 - e.clientX) / drag.range);
+    drag.tt = tt;
+    const raw = tt < 0.003 ? 0 : tt > 0.997 ? 1 : 0.12 + 0.76 * invEase(tt);
+    render(drag.k + raw);
+  }
+  function onUp() {
+    removeEventListener("pointermove", onMove);
+    removeEventListener("pointerup", onUp);
+    removeEventListener("pointercancel", onUp);
+    const d = drag; drag = null;
+    if (!d || !d.moved) return;
+    justDragged = true; setTimeout(() => (justDragged = false), 0);
+    const forward = Math.abs(d.v) > 5 ? d.v < 0 : d.tt > 0.5;           // a flick wins; otherwise whichever side it is closer to
+    tweenTo(d.k + (forward ? 1 : 0));
+  }
+
+  /* nav/hash links to a case study turn to its page */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !G) return;
+    const k = data.findIndex((d) => "#" + d.id === a.getAttribute("href"));
+    if (k < 0) return;
+    e.preventDefault();
+    scrollTo({ top: scrollForP(k + 1), behavior: "smooth" });
+  });
+
+  let resizeTimer;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const [w, h, ph] = built.split("|");
+      if (Math.abs(innerWidth - +w) > 10 || Math.abs(innerHeight - +h) > 150 || (innerWidth < 760) !== (ph === "true")) build(); else request();
+    }, 150);
+  });
+  addEventListener("scroll", request, { passive: true });
+  build();
+})();
+
+/* Linked boxes (MagIC GUI): the first lights up, the line draws down, then the second lights up */
+(() => {
+  const chain = document.querySelector(".chain");
+  if (!chain) return;
+  const [first, second] = chain.querySelectorAll(".hmw__card");
+  const line = chain.querySelector(".chain__line");
+  const mid = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; };
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    chain.classList.add("chain--live");
+    const probe = innerHeight * 0.62;                       // the "reading line"
+    const a = mid(first), b = mid(second);
+    const p = Math.min(1, Math.max(0, (probe - a) / (b - a)));
+    line.style.setProperty("--p", p.toFixed(3));
+    first.classList.toggle("is-lit", probe >= a);
+    second.classList.toggle("is-lit", probe >= b);
+  }
+
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+})();
+
+/* videos marked data-speed play faster */
+document.querySelectorAll("video[data-speed]").forEach((video) => {
+  const rate = Number(video.dataset.speed);
+  video.defaultPlaybackRate = rate;                         // survives the file (re)loading
+  video.playbackRate = rate;
+});
+
+/* ===== For Fun gallery: click a page to see it bigger ===== */
+(() => {
+  const box = document.querySelector(".lightbox");
+  if (!box || !box.showModal) return;
+  const img = box.querySelector("img");
+  document.querySelectorAll(".snap__btn").forEach((b) => b.addEventListener("click", () => {
+    const small = b.querySelector("img");
+    img.src = small.src; img.alt = small.alt;
+    box.showModal();
+  }));
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });   // click outside the picture
 })();
